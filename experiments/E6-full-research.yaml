@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E6
 name: Full Research
-description: All research modules including ERH risk scoring.
+description: "All research modules including ERH risk scoring."
 modules:
   geoai: true
   pqc: true

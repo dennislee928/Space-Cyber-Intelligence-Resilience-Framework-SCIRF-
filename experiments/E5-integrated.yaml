@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E5
 name: Integrated
-description: GeoAI + PQC + Agent Guard.
+description: "GeoAI + PQC + Agent Guard."
 modules:
   geoai: true
   pqc: true

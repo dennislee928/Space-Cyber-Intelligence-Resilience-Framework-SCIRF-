@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E0
 name: Baseline
-description: Baseline auth, RBAC and isolation only (no research modules).
+description: "Baseline auth, RBAC and isolation only (no research modules)."
 modules:
   geoai: false
   pqc: false

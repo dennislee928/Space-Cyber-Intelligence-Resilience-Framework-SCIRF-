@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E1
 name: GeoAI only
-description: RQ1: geospatial policy + GeoAI anomaly detection.
+description: "RQ1: geospatial policy + GeoAI anomaly detection."
 modules:
   geoai: true
   pqc: false

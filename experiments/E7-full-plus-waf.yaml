@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E7
 name: Full + CF WAF (extension)
-description: Extension beyond the ref.txt table: adds the CF WAF external-intelligence feed.
+description: "Extension beyond the ref.txt table: adds the CF WAF external-intelligence feed."
 modules:
   geoai: true
   pqc: true

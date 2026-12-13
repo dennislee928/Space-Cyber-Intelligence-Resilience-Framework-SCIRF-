@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E4
 name: GeoAI + PQC
-description: RQ1 + RQ2 combined.
+description: "RQ1 + RQ2 combined."
 modules:
   geoai: true
   pqc: true

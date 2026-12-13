@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E3
 name: Agent Guard only
-description: RQ3: AgentForge-Guard policy on AI-agent actions.
+description: "RQ3: AgentForge-Guard policy on AI-agent actions."
 modules:
   geoai: false
   pqc: false

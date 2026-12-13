@@ -3,7 +3,7 @@
 # is off, not that the system has no security.
 id: E2
 name: PQC only
-description: RQ2: ML-DSA-signed, replay-protected commands and telemetry.
+description: "RQ2: ML-DSA-signed, replay-protected commands and telemetry."
 modules:
   geoai: false
   pqc: true
