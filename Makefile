@@ -83,9 +83,11 @@ agent-eval:
 
 M3_COMMIT = $(shell $(UV) run python -c 'from scirf import lock; print(lock.load()["modules"]["M3"]["commit"])')
 
+# A fresh random DB password per run; never written to disk.
 mcp-validate:
-	M3_COMMIT=$(M3_COMMIT) docker compose -f deploy/mutual-mcp.compose.yaml up --build --abort-on-container-exit --exit-code-from harness
-	M3_COMMIT=$(M3_COMMIT) docker compose -f deploy/mutual-mcp.compose.yaml down -v
+	export M3_COMMIT=$(M3_COMMIT) MCP_DB_PASSWORD=$$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))'); \
+	docker compose -f deploy/mutual-mcp.compose.yaml up --build --abort-on-container-exit --exit-code-from harness; \
+	rc=$$?; docker compose -f deploy/mutual-mcp.compose.yaml down -v; exit $$rc
 
 live-up:
 	C1_COMMIT=$(C1_COMMIT) docker compose -f deploy/compose.yaml up -d --build --wait

@@ -26,17 +26,45 @@ jobs:
         with:
           path: .
           fail-on: high
-          args: "--exclude 'build/**' --exclude '.venv/**'"
+          # Generated research outputs are machine-written metrics, not config; their
+          # keys (e.g. `baseline_auth` decision counts, `privateKey` sizes in bytes)
+          # trip credential heuristics. Everything else is scanned.
+          args: >-
+            --exclude 'build/**' --exclude '.venv/**'
+            --exclude 'research/results/**' --exclude 'research/pqc-benchmark/results.json'
 
-  vuln-sentinel:
+  # Dependency scanning. vuln-sentinel (M7) needs a classic PAT or App token
+  # (it enumerates repositories; GITHUB_TOKEN gets 403), supplied as the
+  # VULN_SENTINEL_TOKEN secret. Without it, OSV-Scanner checks the same
+  # lockfiles so the gate never silently skips dependency scanning.
+  dependencies:
     runs-on: ubuntu-24.04
+    env:
+      HAS_VS_TOKEN: ${{ secrets.VULN_SENTINEL_TOKEN != '' }}
+      OSV_VERSION: v2.7.1
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: dennislee928/vuln-sentinel@8c0a386ce80d5aecd1a3036b034e6ee63fbf11db # v1.0.0
+      - name: vuln-sentinel (read-only scan)
+        if: env.HAS_VS_TOKEN == 'true'
+        uses: dennislee928/vuln-sentinel@8c0a386ce80d5aecd1a3036b034e6ee63fbf11db # v1.0.0
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          mode: scan                       # read-only: no tickets, no fix PRs
+          token: ${{ secrets.VULN_SENTINEL_TOKEN }}
+          mode: scan
           repos: ${{ github.repository }}
+          dry-run: "true"            # no issues, branches or PRs
+          commit-results: "false"    # never push to the calling repository
+          install-fix-tools: "false"
+      - name: OSV-Scanner fallback (checksum-verified release)
+        if: env.HAS_VS_TOKEN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "::warning::VULN_SENTINEL_TOKEN not set; vuln-sentinel skipped, using OSV-Scanner on the lockfiles"
+          gh release download "$OSV_VERSION" -R google/osv-scanner -D "$RUNNER_TEMP" \
+            -p osv-scanner_linux_amd64 -p osv-scanner_SHA256SUMS
+          (cd "$RUNNER_TEMP" && grep ' osv-scanner_linux_amd64$' osv-scanner_SHA256SUMS | sha256sum -c -)
+          chmod +x "$RUNNER_TEMP/osv-scanner_linux_amd64"
+          "$RUNNER_TEMP/osv-scanner_linux_amd64" scan source --lockfile crypto/go.mod --lockfile uv.lock
 
   static-validation:
     runs-on: ubuntu-24.04
@@ -56,7 +84,7 @@ jobs:
           if-no-files-found: ignore
 
   policy-gate:
-    needs: [configguard, vuln-sentinel, static-validation]
+    needs: [configguard, dependencies, static-validation]
     runs-on: ubuntu-24.04
     steps:
       - run: echo "All security checks passed; merge additionally requires review (branch protection)."

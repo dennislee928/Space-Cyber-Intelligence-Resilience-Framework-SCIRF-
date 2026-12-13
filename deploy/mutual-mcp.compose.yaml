@@ -13,7 +13,10 @@ networks:
 services:
   mcp-db:
     image: postgres:16-alpine
-    environment: [POSTGRES_USER=sectools, POSTGRES_PASSWORD=lab-only, POSTGRES_DB=security_platform]
+    environment:
+      - POSTGRES_USER=sectools
+      - POSTGRES_DB=security_platform
+      - POSTGRES_PASSWORD=${MCP_DB_PASSWORD:?MCP_DB_PASSWORD must be set (make mcp-validate generates one per run)}
     networks: [lab]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sectools"]
@@ -26,7 +29,7 @@ services:
     environment:
       - DB_HOST=mcp-db
       - DB_USER=sectools
-      - DB_PASSWORD=lab-only
+      - DB_PASSWORD=${MCP_DB_PASSWORD:?MCP_DB_PASSWORD must be set}
       - DB_NAME=security_platform
       - DB_SSLMODE=disable
       - GIN_MODE=release
