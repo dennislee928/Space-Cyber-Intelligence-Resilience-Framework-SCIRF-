@@ -1,0 +1,30 @@
+# E7: Full + CF WAF (extension) — ablation group (ref.txt §6). Mutual-MCP and the CI security
+# tools are held constant across all groups; "false" means the research module
+# is off, not that the system has no security.
+id: E7
+name: Full + CF WAF (extension)
+description: Extension beyond the ref.txt table: adds the CF WAF external-intelligence feed.
+modules:
+  geoai: true
+  pqc: true
+  agent_guard: true
+  erh: true
+  cf_waf: true
+settings:
+  pqc_signer: ml-dsa-65
+  link_profile: leo-sband
+  crypto_backend: model
+  geoai_model: ml_geo_uncertainty
+  geo_uncertainty_aware: true
+  geofence_p_min: 0.01
+  geoai_target_fpr: 0.02
+  erh_threshold: 70
+  erh_backend: engine
+  agent_guard_backend: afg
+  replay_window_s: 120
+scenario:
+  generator: space-geo-v1
+  duration_h: 48
+  attack_rate: 0.15
+  fault_rate: 0.05
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

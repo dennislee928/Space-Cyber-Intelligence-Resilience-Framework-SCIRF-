@@ -344,3 +344,8 @@ def generate(cfg: ScenarioConfig, profile: Profile | None = None,
     b.attacks()
     events = b.finish()
     return Scenario(cfg, events, b.passes, profile, frozenset(waf_flagged_ips or []))
+
+
+def satellites(cfg: ScenarioConfig) -> dict:
+    """Recreate the scenario's propagators (deterministic from the config)."""
+    return {el.sat_id: orbit.make_satellite(el, cfg.start) for el in SATELLITES}

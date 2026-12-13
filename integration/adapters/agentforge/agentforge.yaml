@@ -1,0 +1,49 @@
+# AgentForge Guard policy for AI agents acting on the SCIRF TT&C plane.
+# SCIRF maps each agent-issued TT&C command to the argv
+#   ttc <command> --sat <satellite> --station <station>
+# and asks `afg policy explain` for the decision; nothing is executed.
+# Command names follow actinspace.org ttc-gateway.
+apiVersion: agentforge.dev/v1
+kind: AgentPolicy
+
+project:
+  name: "scirf-ttc"
+  root: "."
+
+agents: [claude-code, codex]
+
+execution:
+  default: local
+  fallback: deny
+  backends:
+    local:
+      enabled: true
+      timeoutSeconds: 30
+
+rules:
+  - id: ttc-read-only
+    effect: allow
+    commands:
+      - [ttc, health_check]
+      - [ttc, get_telemetry]
+      - [ttc, downlink_data]
+
+  - id: ttc-routine-ops
+    effect: allow
+    commands:
+      - [ttc, set_attitude]
+
+  - id: ttc-mission-changes-need-human
+    effect: require-approval
+    commands:
+      - [ttc, adjust_power_mode]
+      - [ttc, emergency_safe_mode]
+      - [ttc, firmware_update]
+      - [ttc, orbit_change]
+      - [ttc, disable_power]
+      - [ttc, deorbit]
+
+  - id: ttc-irreversible-never-by-agent
+    effect: deny
+    commands:
+      - [ttc, format_memory]
