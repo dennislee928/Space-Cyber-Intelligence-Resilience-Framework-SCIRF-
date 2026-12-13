@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 
 from ..paths import ADAPTER_DATA
+from ..plugins import AdapterPlugin
 from .base import security_event
 
 FIXTURE = ADAPTER_DATA / "cf-waf" / "fixtures" / "security-events.json"
@@ -64,3 +65,9 @@ def flagged_ips(path: Path = FIXTURE) -> list[str]:
     """Client IPs that a WAF rule blocked or challenged."""
     events = firewall_to_events(load(path)["firewall_events"])
     return sorted({e["src_endpoint"]["ip"] for e in events if e["disposition"] in {"blocked", "escalated"}})
+
+
+PLUGIN = AdapterPlugin(name="cf_waf", module_ids=("M5",), kinds=("ingest", "stage"),
+                       description="Cloudflare WAF / Security Center events (recorded fixtures) → SecurityEvent",
+                       to_security_events=lambda doc: (firewall_to_events(doc["firewall_events"])
+                                                       + issues_to_events(doc["security_center"])))

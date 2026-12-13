@@ -15,6 +15,7 @@ from datetime import date
 
 import numpy as np
 
+from ..plugins import AdapterPlugin
 from .base import gh_api, security_event
 
 ITEM_RE = re.compile(r"^- \[(?P<done>[ xX])\] `(?P<repo>[^`]+)` (?P<eco>\S+) `(?P<pkg>[^`]+)` "
@@ -99,3 +100,8 @@ def vuln_ops_metrics(repo: str = "dennislee928/vuln-ops", limit: int = 500) -> d
     out = summarize(parse_tracker(issues))
     out.update(source=repo, issues_scanned=len(issues))
     return out
+
+
+PLUGIN = AdapterPlugin(name="supply_chain", module_ids=("M6", "M7", "M8"), kinds=("ingest",),
+                       description="SARIF (offensive-security-lab, ConfigGuard) and vuln-sentinel tracker → SecurityEvent",
+                       to_security_events=sarif_to_events)

@@ -24,6 +24,7 @@ from pathlib import Path
 import yaml
 
 from ..paths import ADAPTER_DATA
+from ..plugins import AdapterPlugin
 
 POLICY_DIR = ADAPTER_DATA / "agentforge"
 POLICY = POLICY_DIR / "agentforge.yaml"
@@ -100,3 +101,8 @@ class Guard:
                 if inner[: len(prefix)] == list(prefix):
                     return AgentDecision(rule["effect"], rule["id"], "builtin", 0.0)
         return AgentDecision(self._rules["execution"].get("fallback", "deny"), "builtin:fallback", "builtin", 0.0)
+
+
+PLUGIN = AdapterPlugin(name="agentforge", module_ids=("M2",), kinds=("stage",),
+                       description="AgentForge Guard `afg policy explain` for agent TT&C commands",
+                       to_security_events=None)

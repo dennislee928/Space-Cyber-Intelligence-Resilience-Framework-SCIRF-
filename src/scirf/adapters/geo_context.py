@@ -13,6 +13,7 @@ import math
 from pathlib import Path
 
 from ..paths import ADAPTER_DATA
+from ..plugins import AdapterPlugin
 from .base import gh_api
 
 REPO = "dennislee928/geo-context-live"
@@ -63,3 +64,8 @@ def sync(commit: str, out: Path = PROFILE_PATH) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(profile, indent=2) + "\n")
     return out
+
+
+PLUGIN = AdapterPlugin(name="geo_context", module_ids=("C2",), kinds=("data",),
+                       description="geo-context-live location-error export → uncertainty profile pinned in the lock",
+                       to_security_events=None)

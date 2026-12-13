@@ -69,8 +69,10 @@ func TestSignerRoundTripAndTamper(t *testing.T) {
 // Sizes must match FIPS 203 / FIPS 204 parameter tables.
 func TestStandardSizes(t *testing.T) {
 	kemCases := map[string][2]int{ // public key, ciphertext
+		"ml-kem-512":  {800, 768},
 		"ml-kem-768":  {1184, 1088},
 		"ml-kem-1024": {1568, 1568},
+		"x-wing":      {1216, 1120}, // ML-KEM-768 + X25519 (draft-connolly-cfrg-xwing-kem)
 	}
 	for name, want := range kemCases {
 		k, _ := LookupKEM(name)

@@ -87,7 +87,7 @@ class CryptoProof(Stage):
         msg = pqc.command_bytes(ev)
         sig = self.service.sign(self.signer, msg) if ev["sig_valid"] else self._rng.bytes(self.cost.signature_bytes)
         ok_cmd, us1 = self.service.verify(self.signer, msg, sig)
-        tlm = repr(sorted(ev["telemetry"].items())).encode()
+        tlm = pqc.telemetry_bytes(ev["telemetry"])
         tsig = self.service.sign(self.signer, tlm)
         presented = tlm if ev["tlm_sig_valid"] else tlm + b"#tampered"
         ok_tlm, us2 = self.service.verify(self.signer, presented, tsig)
@@ -155,10 +155,12 @@ class ERHRisk(Stage):
     def __init__(self, scorer: erh.Scorer, threshold: float):
         self.scorer, self.threshold = scorer, threshold
         self.records: list[tuple[float, bool, float]] = []
+        self.indices: list[int] = []
 
     def evaluate(self, i, ev):
         r = self.scorer.score(ev)
         self.records.append((r.risk, ev["label"] == "attack", r.complexity))
+        self.indices.append(i)
         if r.risk >= self.threshold:
             return self.sig("escalate", f"ERH risk {r.risk:.0f}/100 ≥ {self.threshold:.0f}", r.risk, r.latency_us)
         return self.sig("pass", score=r.risk, latency_us=r.latency_us)

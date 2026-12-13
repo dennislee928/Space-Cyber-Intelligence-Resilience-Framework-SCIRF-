@@ -1,0 +1,36 @@
+{
+  "agent_false_block_rate": 0.009900990099009901,
+  "agent_task_completion": 0.9900990099009901,
+  "agent_unauthorized_block_rate": 1.0,
+  "attack_deny_rate": 0.09375,
+  "attack_recall": 0.2109375,
+  "campaign_detection_rate": 0.25925925925925924,
+  "decided_by": {
+    "agent_policy": 19,
+    "baseline_auth": 9
+  },
+  "f1": 0.3461538461538461,
+  "false_block_rate": 0.0013736263736263737,
+  "false_deny_rate": 0.0,
+  "false_escalation_rate": 0.0013736263736263737,
+  "fault_flag_rate": 0.024390243902439025,
+  "latency_us_p50": 0.0,
+  "latency_us_p95": 0.54125,
+  "mean_detection_delay_s": 7.150325928415571,
+  "n_attack": 128,
+  "n_benign": 687,
+  "n_events": 856,
+  "n_fault": 41,
+  "normal_task_completion": 0.9986263736263736,
+  "overhead_bytes": 0,
+  "per_attack_recall": {
+    "agent_misuse": 1.0,
+    "forged_command": 0.5625,
+    "out_of_window": 0.0,
+    "replay": 0.0,
+    "spoofed_location": 0.0,
+    "telemetry_tamper": 0.0
+  },
+  "precision": 0.9642857142857143,
+  "uplink_ms": 20.495
+}

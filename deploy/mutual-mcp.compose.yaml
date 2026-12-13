@@ -1,0 +1,53 @@
+# Mutual-MCP controlled validation (M3) on an isolated network.
+#   - `lab` is `internal: true`: no route to the internet, no published ports.
+#   - The Mutual-MCP backend is built from the commit pinned in module-lock.yaml
+#     (M3_COMMIT; use `make mcp-validate`, which sets it).
+#   - The SCIRF harness runs inside the network, refuses non-lab targets
+#     (mutual_mcp.assert_lab_target), and first proves it has no egress.
+name: scirf-mcp-lab
+
+networks:
+  lab:
+    internal: true
+
+services:
+  mcp-db:
+    image: postgres:16-alpine
+    environment: [POSTGRES_USER=sectools, POSTGRES_PASSWORD=lab-only, POSTGRES_DB=security_platform]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sectools"]
+      interval: 2s
+      retries: 30
+
+  mutual-mcp-backend:
+    build:
+      context: https://github.com/dennislee928/Mutual-MCP-Penetrating-Platform.git#${M3_COMMIT:?run via make mcp-validate}:src/backend
+    environment:
+      - DB_HOST=mcp-db
+      - DB_USER=sectools
+      - DB_PASSWORD=lab-only
+      - DB_NAME=security_platform
+      - DB_SSLMODE=disable
+      - GIN_MODE=release
+    networks: [lab]
+    depends_on:
+      mcp-db: {condition: service_healthy}
+
+  harness:
+    build: {context: .., dockerfile: Dockerfile}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        if python -c "import socket; socket.create_connection(('1.1.1.1', 443), timeout=3)" 2>/dev/null; then
+          echo "ABORT: harness has internet egress; refusing to run" >&2; exit 2
+        fi
+        echo "isolation check: no egress"
+        for i in $(seq 1 60); do python -c "import httpx,sys; sys.exit(httpx.get('http://mutual-mcp-backend:3001/health').status_code != 200)" 2>/dev/null && break; sleep 1; done
+        scirf adapter mcp-validate --url http://mutual-mcp-backend:3001 --seeds 0..2 > /out/mutual-mcp-isolated.json
+        echo "wrote /out/mutual-mcp-isolated.json"
+    environment: [SCIRF_AGENT_GUARD_BACKEND=builtin]
+    volumes: ["../research/results/validation:/out"]
+    networks: [lab]
+    depends_on: [mutual-mcp-backend]

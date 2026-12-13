@@ -23,6 +23,7 @@ from pathlib import Path
 import httpx
 
 from ..paths import ROOT
+from ..plugins import AdapterPlugin
 
 BENCH = ROOT / "research" / "pqc-benchmark" / "results.json"
 CRYPTO_DIR = ROOT / "crypto"
@@ -107,3 +108,13 @@ def command_only_link_ms(path: Path = BENCH) -> dict[str, float]:
     """Mean uplink time of the bare (unsigned) command per link profile."""
     doc = json.loads(path.read_text())
     return {lk["link"]: lk["meanMs"] for lk in doc.get("commandOnlyLinks", [])}
+
+
+def telemetry_bytes(tlm: dict) -> bytes:
+    """Canonical signed encoding of a telemetry record."""
+    return json.dumps(tlm, sort_keys=True, separators=(",", ":")).encode()
+
+
+PLUGIN = AdapterPlugin(name="pqc", module_ids=("M1",), kinds=("stage", "data"),
+                       description="PQC crypto-agility costs (scirf-crypto bench) and live sign/verify service",
+                       to_security_events=None)

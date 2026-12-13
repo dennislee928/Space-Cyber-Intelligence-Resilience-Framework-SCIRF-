@@ -5,16 +5,16 @@
 
 actinspace Event fields (space-soc/backend main.go): component, eventType,
 command, operatorRole, decision, reason, status, message, severity
-(low|medium|high|critical), ruleID, anomalyType, scenarioID, metadata (JSON string).
+(low|medium|high|critical), ruleID, anomalyType, scenarioID, metadata (object on ingest; returned as JSON text).
 """
 
 from __future__ import annotations
 
-import json
 import os
 
 import httpx
 
+from ..plugins import AdapterPlugin
 from .base import iso, security_event
 
 OCSF_TO_SOC = {0: "low", 1: "low", 2: "low", 3: "medium", 4: "high", 5: "critical", 6: "critical"}
@@ -59,8 +59,8 @@ def to_soc_event(sev: dict) -> dict:
         "severity": OCSF_TO_SOC[sev["severity_id"]],
         "ruleID": (sev.get("finding") or {}).get("rule_id", ""),
         "scenarioID": sev.get("scenario_id") or "",
-        "metadata": json.dumps({"scirf_event_id": sev["event_id"], "geo": sev.get("geo", {}),
-                                "label": sev.get("label")}, sort_keys=True),
+        # IngestRequest.Metadata is map[string]interface{}: send an object (stored as JSON text).
+        "metadata": {"scirf_event_id": sev["event_id"], "geo": sev.get("geo", {}), "label": sev.get("label")},
     }
 
 
@@ -83,7 +83,7 @@ def from_soc_event(native: dict) -> dict:
 
 class SpaceSOC:
     def __init__(self, url: str | None = None, timeout: float = 5.0):
-        self.url = (url or os.environ.get("SPACE_SOC_URL") or "http://127.0.0.1:8083").rstrip("/")
+        self.url = (url or os.environ.get("SPACE_SOC_URL") or "http://127.0.0.1:18083").rstrip("/")
         self.http = httpx.Client(timeout=timeout)
 
     def post(self, sev: dict) -> dict:
@@ -96,3 +96,8 @@ class SpaceSOC:
         r.raise_for_status()
         body = r.json()
         return body.get("events", body.get("data", body)) if isinstance(body, dict) else body
+
+
+PLUGIN = AdapterPlugin(name="space_soc", module_ids=("C1",), kinds=("ingest", "export"),
+                       description="actinspace.org Space-SOC events ↔ SecurityEvent; SCIRF decisions posted back",
+                       to_security_events=lambda natives: [from_soc_event(n) for n in natives])

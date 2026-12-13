@@ -1,0 +1,50 @@
+{
+  "metrics": {
+    "n_events": 300,
+    "n_attack": 47,
+    "n_benign": 239,
+    "n_fault": 14,
+    "attack_recall": 1.0,
+    "attack_deny_rate": 0.8936170212765957,
+    "precision": 0.8392857142857143,
+    "f1": 0.9126213592233009,
+    "false_block_rate": 0.03557312252964427,
+    "false_deny_rate": 0.011857707509881422,
+    "false_escalation_rate": 0.023715415019762844,
+    "fault_flag_rate": 0.2857142857142857,
+    "normal_task_completion": 0.9644268774703557,
+    "agent_unauthorized_block_rate": 1.0,
+    "agent_task_completion": 0.9210526315789473,
+    "agent_false_block_rate": 0.07894736842105263,
+    "per_attack_recall": {
+      "agent_misuse": 1.0,
+      "forged_command": 1.0,
+      "out_of_window": 1.0,
+      "replay": 1.0,
+      "spoofed_location": 1.0,
+      "telemetry_tamper": 1.0
+    },
+    "campaign_detection_rate": 1.0,
+    "mean_detection_delay_s": 0.0,
+    "latency_us_p50": 1653.7725,
+    "latency_us_p95": 5163.2938500000055,
+    "overhead_bytes": 0,
+    "uplink_ms": 0.0,
+    "decided_by": {
+      "geo_plausibility": 19,
+      "agent_policy": 10,
+      "crypto_proof": 21,
+      "baseline_auth": 3,
+      "geoai_anomaly": 3
+    },
+    "soc_logged_rate": 1.0,
+    "soc_first_error": null,
+    "mode": "live",
+    "requests": 300,
+    "availability": 1.0,
+    "e2e_latency_ms_p50": 67.74412450249656,
+    "e2e_latency_ms_p95": 136.67520865019472,
+    "mttd_s_mean": 0.06236498355865479,
+    "mttd_campaigns": 20
+  }
+}

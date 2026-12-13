@@ -1,0 +1,165 @@
+{
+  "env": {
+    "afg": "afg 1.0.0-rc.4",
+    "git_commit": "e63b06296720a3d091ee2eccd1060af0c55f0ba5",
+    "git_dirty": true,
+    "numpy": "2.5.5",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "python": "3.12.5",
+    "scirf": "0.1.0"
+  },
+  "experiment": {
+    "description": "All research modules including ERH risk scoring.",
+    "id": "E6",
+    "module_lock": "integration/module-lock.yaml",
+    "modules": {
+      "agent_guard": true,
+      "cf_waf": false,
+      "erh": true,
+      "geoai": true,
+      "pqc": true,
+      "static_validation": true,
+      "supply_chain": true
+    },
+    "name": "Full Research",
+    "scenario": {
+      "attack_rate": 0.15,
+      "duration_h": 48,
+      "fault_rate": 0.05,
+      "generator": "space-geo-v1",
+      "uncertainty_profile": "integration/adapters/geo-context/uncertainty-profile.json"
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "settings": {
+      "agent_guard_backend": "afg",
+      "crypto_backend": "model",
+      "erh_backend": "engine",
+      "erh_threshold": 70,
+      "geo_uncertainty_aware": true,
+      "geoai_model": "ml_geo_uncertainty",
+      "geoai_target_fpr": 0.02,
+      "geofence_p_min": 0.01,
+      "link_profile": "leo-sband",
+      "pqc_signer": "ml-dsa-65",
+      "replay_window_s": 120
+    }
+  },
+  "finished_at": "2026-12-13T08:15:04+00:00",
+  "lock": {
+    "files": {
+      "integration/adapters/agentforge/agentforge.yaml": "a01eb657d1ff215b51ea096bea14786cbacbdc03ff7728546107d715fe82cae1",
+      "integration/adapters/cf-waf/fixtures/security-events.json": "134883034e3a10d8b5884ff8214b41900408401d53347544dea813c0598a5dbb",
+      "integration/adapters/geo-context/uncertainty-profile.json": "fe87c340b77a9250a19317308b684cc8e9f912ecc9c8d16682eb29c2e64b20df"
+    },
+    "lock_sha256": "7ba97dff5b87ea1c00ccce4221cbbd3968ae0f8a63ad824db32e3028af80f188",
+    "modules": {
+      "C1": "04a3051401b8cc2ae62c67b3d8fa3bcb660bbd1b",
+      "C2": "10033e2fe71352315a3afa9c960eb1a6638c5853",
+      "M1": "38c1e1e4474cd22d05f7da42ccabbe2fcc150583",
+      "M2": "c3a6abb5c50d32195fda2bc941d9e80be8636ade",
+      "M3": "b7e8eace2634eb4e38b706540162225569c76a94",
+      "M4": "060e657548f07568f4cb6f74a6d4a6bae84d1aaf",
+      "M5": "d2bcd0acce73784ee3918a79171f087cee60b270",
+      "M6": "c2870fb8d744dbaef5ac3f9a6f3e26d7b462b050",
+      "M7": "45416a015ba5ce3617f1663438b66d71595bbeb9",
+      "M8": "3f4fd409539de2f48d758593f0e052110e202cd7"
+    }
+  },
+  "notes": {
+    "agent_guard_backend": "afg",
+    "erh_backend": "engine",
+    "geoai_threshold": 0.8454772162664922,
+    "scenario_key": [
+      1,
+      48.0,
+      0.15,
+      0.05,
+      "integration/adapters/geo-context/uncertainty-profile.json",
+      [
+        "192.0.2.11",
+        "198.51.100.10",
+        "198.51.100.11",
+        "198.51.100.12",
+        "198.51.100.13",
+        "198.51.100.14",
+        "198.51.100.15",
+        "198.51.100.16",
+        "198.51.100.17",
+        "198.51.100.18",
+        "198.51.100.19",
+        "198.51.100.20",
+        "198.51.100.21",
+        "198.51.100.22",
+        "198.51.100.23",
+        "198.51.100.24",
+        "198.51.100.25",
+        "198.51.100.26",
+        "198.51.100.27",
+        "198.51.100.28",
+        "198.51.100.29",
+        "198.51.100.30",
+        "198.51.100.31",
+        "198.51.100.32",
+        "198.51.100.33",
+        "198.51.100.34",
+        "198.51.100.35",
+        "198.51.100.36",
+        "198.51.100.37",
+        "198.51.100.38",
+        "198.51.100.39",
+        "203.0.113.50",
+        "203.0.113.51",
+        "203.0.113.52",
+        "203.0.113.53",
+        "203.0.113.54",
+        "203.0.113.55",
+        "203.0.113.56",
+        "203.0.113.57",
+        "203.0.113.58",
+        "203.0.113.59",
+        "203.0.113.60",
+        "203.0.113.61",
+        "203.0.113.62",
+        "203.0.113.63",
+        "203.0.113.64",
+        "203.0.113.65",
+        "203.0.113.66",
+        "203.0.113.67",
+        "203.0.113.68",
+        "203.0.113.69"
+      ]
+    ]
+  },
+  "pipeline": [
+    "baseline_auth",
+    "rbac",
+    "crypto_proof",
+    "geo_plausibility",
+    "agent_policy",
+    "geoai_anomaly",
+    "erh_risk"
+  ],
+  "scenario": {
+    "counts": {
+      "attack": 132,
+      "benign": 700,
+      "fault": 49
+    },
+    "digest": "14a95af8e00747f8e5a443346ebc6a5f003a568fca4cfd9a623c35ddc212aac2",
+    "generator": "space-geo-v1",
+    "profile_origin": "dennislee928/geo-context-live@10033e2fe71352315a3afa9c960eb1a6638c5853:research/output/geolocation_error.live.json"
+  },
+  "seed": 1,
+  "source": "experiments/E6-full-research.yaml"
+}

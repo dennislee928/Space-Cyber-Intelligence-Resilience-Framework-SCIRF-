@@ -1,0 +1,38 @@
+{
+  "findings": 1188,
+  "resolved": 43,
+  "resolution_rate": 0.0361952861952862,
+  "median_days_to_resolve": 0.0,
+  "mean_days_to_resolve": 1.4883720930232558,
+  "resolved_via_pr_rate": 0.2558139534883721,
+  "by_severity": {
+    "CRITICAL": {
+      "findings": 546,
+      "resolved": 3,
+      "median_days_to_resolve": 31.0
+    },
+    "HIGH": {
+      "findings": 222,
+      "resolved": 15,
+      "median_days_to_resolve": 0.0
+    },
+    "LOW": {
+      "findings": 2,
+      "resolved": 1,
+      "median_days_to_resolve": 0.0
+    },
+    "MEDIUM": {
+      "findings": 251,
+      "resolved": 13,
+      "median_days_to_resolve": 0.0
+    },
+    "UNKNOWN": {
+      "findings": 167,
+      "resolved": 11,
+      "median_days_to_resolve": 0.0
+    }
+  },
+  "definition": "days from first daily tracker report listing a finding to first report marking it resolved",
+  "source": "dennislee928/vuln-ops",
+  "issues_scanned": 16
+}

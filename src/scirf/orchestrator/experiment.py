@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import platform
 import subprocess
 from dataclasses import dataclass, field
@@ -56,6 +57,15 @@ def resolve(path: Path) -> dict:
     cfg["scenario"] = {**SCENARIO_DEFAULTS, **cfg["scenario"]}
     cfg.setdefault("module_lock", "integration/module-lock.yaml")
     cfg["_source"] = rel(Path(path))
+    # Environments without afg / the ERH engine (e.g. containers) may override the
+    # backend explicitly; the override is recorded in run.json, never silent.
+    overrides = {}
+    for key, env in (("agent_guard_backend", "SCIRF_AGENT_GUARD_BACKEND"), ("erh_backend", "SCIRF_ERH_BACKEND")):
+        if os.environ.get(env) and os.environ[env] != cfg["settings"][key]:
+            overrides[key] = {"from": cfg["settings"][key], "to": os.environ[env], "env": env}
+            cfg["settings"][key] = os.environ[env]
+    if overrides:
+        cfg["_backend_overrides"] = overrides
     return cfg
 
 
@@ -90,6 +100,24 @@ def _detector(model: str, seed: int, target_fpr: float, scen_key: tuple) -> mode
     early, late = geoeval.split_by_time(full, 0.75)
     return models.train(model, geoeval.subset(full, early), geoeval.subset(full, late), seed=seed,
                         target_fpr=target_fpr)
+
+
+@cache
+def _logistic_risk(seed: int, scen_key: tuple):
+    """Logistic-regression risk baseline for the ERH calibration comparison.
+
+    Trained on the same independent training scenario as the GeoAI detector,
+    on BASE features (telemetry + command + actor context, i.e. the context an
+    ERH-style judge sees), so it is a like-for-like learned risk score.
+    """
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    train = _features(seed + geoeval.TRAIN_SEED_OFFSET, *scen_key[1:])
+    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, random_state=seed))
+    model.fit(train.select(features.BASE), train.y)
+    return model
 
 
 @cache
@@ -194,7 +222,7 @@ def build_pipeline(cfg: dict, seed: int) -> tuple[Pipeline, Scenario, dict]:
            sc["uncertainty_profile"], waf_all)
     scn = _scenario(*key)
     stages: list[st.Stage] = [st.BaselineAuth(), st.RBAC()]
-    notes: dict = {}
+    notes: dict = {"scenario_key": key}
     costs = pqc.load_costs()
     base_link = pqc.command_only_link_ms().get(s["link_profile"], 0.0)
     overhead, link = 0, base_link
@@ -237,6 +265,12 @@ def run(cfg: dict, seed: int, *, require_lock: bool = True, out_root: Path = RES
     if erh_stage:
         r, a, c = zip(*erh_stage.records, strict=True) if erh_stage.records else ((), (), ())
         metrics["erh_calibration"] = erh.calibration(list(r), list(a), list(c), backend=erh_stage.scorer.backend)
+        if erh_stage.indices:
+            ft = _features(*notes["scenario_key"])
+            lr = _logistic_risk(seed, notes["scenario_key"])
+            p_lr = lr.predict_proba(ft.select(features.BASE)[erh_stage.indices])[:, 1] * 100
+            metrics["erh_calibration"]["logistic_baseline"] = erh.calibration(
+                list(p_lr), list(a), list(c), backend="surrogate")
     out = out_root / cfg["id"] / f"seed-{seed}"
     out.mkdir(parents=True, exist_ok=True)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n")

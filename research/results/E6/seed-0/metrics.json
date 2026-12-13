@@ -13,12 +13,22 @@
     "geoai_anomaly": 9
   },
   "erh_calibration": {
+    "auroc": 0.5,
+    "base_rate": 0.016216216216216217,
     "brier": 0.016216216216216217,
     "ece": 0.016216216216216217,
     "erh_alpha": -0.08541845442061105,
     "erh_risk_score": 45.92,
     "erh_satisfied": false,
     "erh_violation_rate": 0.6666666666666666,
+    "logistic_baseline": {
+      "auroc": 0.9614239926739926,
+      "base_rate": 0.016216216216216217,
+      "brier": 0.028271971852341395,
+      "ece": 0.06348289651922297,
+      "mean_risk_attack": 44.75788371121589,
+      "mean_risk_other": 7.275237775796292
+    },
     "mean_risk_attack": 0.0,
     "mean_risk_other": 0.0
   },
@@ -27,8 +37,8 @@
   "false_deny_rate": 0.018867924528301886,
   "false_escalation_rate": 0.01752021563342318,
   "fault_flag_rate": 0.15,
-  "latency_us_p50": 201.099,
-  "latency_us_p95": 205.183,
+  "latency_us_p50": 246.005,
+  "latency_us_p95": 252.12019999999998,
   "mean_detection_delay_s": 0.0,
   "n_attack": 131,
   "n_benign": 702,

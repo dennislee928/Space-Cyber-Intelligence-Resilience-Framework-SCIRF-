@@ -82,34 +82,34 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 42.34501000000002,
-          "p50Us": 41.75,
-          "p95Us": 42.625,
-          "p99Us": 43.917,
-          "opsPerSec": 23592.7884709907,
-          "cpuUsPerOp": 42.11666666666667,
-          "allocsPerOp": 15.003333333333334,
-          "bytesAllocatedPerOp": 960.0533333333333
+          "meanUs": 41.566939999999995,
+          "p50Us": 41.083,
+          "p95Us": 43.584,
+          "p99Us": 48.167,
+          "opsPerSec": 24033.96672449239,
+          "cpuUsPerOp": 41.86333333333334,
+          "allocsPerOp": 15,
+          "bytesAllocatedPerOp": 960
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 43.85073666666668,
-          "p50Us": 42,
-          "p95Us": 43.875,
-          "p99Us": 109.75,
-          "opsPerSec": 22780.70210275752,
-          "cpuUsPerOp": 43.49666666666667,
-          "allocsPerOp": 16.003333333333334,
-          "bytesAllocatedPerOp": 1104.16
+          "meanUs": 41.95430333333332,
+          "p50Us": 41.375,
+          "p95Us": 43.167,
+          "p99Us": 44.25,
+          "opsPerSec": 23812.358614120727,
+          "cpuUsPerOp": 41.96333333333333,
+          "allocsPerOp": 16,
+          "bytesAllocatedPerOp": 1104
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 17.529146666666662,
-          "p50Us": 18.709,
-          "p95Us": 23.25,
-          "p99Us": 37.708,
-          "opsPerSec": 56821.76546361731,
-          "cpuUsPerOp": 17.373333333333335,
+          "meanUs": 18.640566666666654,
+          "p50Us": 20.042,
+          "p95Us": 23.834,
+          "p99Us": 33.833,
+          "opsPerSec": 53436.64417874557,
+          "cpuUsPerOp": 18.386666666666667,
           "allocsPerOp": 9,
           "bytesAllocatedPerOp": 656
         }
@@ -185,36 +185,36 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 72.17871333333335,
-          "p50Us": 59.375,
-          "p95Us": 172.333,
-          "p99Us": 180.625,
-          "opsPerSec": 13839.579620001126,
-          "cpuUsPerOp": 70.66333333333333,
+          "meanUs": 60.25056333333332,
+          "p50Us": 58.834,
+          "p95Us": 65.5,
+          "p99Us": 79.542,
+          "opsPerSec": 16585.620112563287,
+          "cpuUsPerOp": 60.13666666666666,
           "allocsPerOp": 8,
           "bytesAllocatedPerOp": 352
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 59.24849333333334,
-          "p50Us": 59.208,
-          "p95Us": 60.042,
-          "p99Us": 63.167,
-          "opsPerSec": 16866.132103979704,
-          "cpuUsPerOp": 59.43333333333333,
-          "allocsPerOp": 10.003333333333334,
-          "bytesAllocatedPerOp": 528.0533333333333
+          "meanUs": 59.107356666666675,
+          "p50Us": 58.333,
+          "p95Us": 63,
+          "p99Us": 64.583,
+          "opsPerSec": 16906.289844250805,
+          "cpuUsPerOp": 59.233333333333334,
+          "allocsPerOp": 10,
+          "bytesAllocatedPerOp": 528
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 30.019733333333335,
-          "p50Us": 29.875,
-          "p95Us": 30.583,
-          "p99Us": 30.959,
-          "opsPerSec": 33268.644302744666,
-          "cpuUsPerOp": 30.08,
-          "allocsPerOp": 7,
-          "bytesAllocatedPerOp": 448
+          "meanUs": 29.557743333333335,
+          "p50Us": 29.125,
+          "p95Us": 32.375,
+          "p99Us": 33.5,
+          "opsPerSec": 33788.22039019988,
+          "cpuUsPerOp": 29.68,
+          "allocsPerOp": 7.003333333333333,
+          "bytesAllocatedPerOp": 448.05333333333334
         }
       },
       "links": [
@@ -288,36 +288,36 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 113.5523733333333,
-          "p50Us": 110.083,
-          "p95Us": 118.916,
-          "p99Us": 223.417,
-          "opsPerSec": 8802.989189958616,
-          "cpuUsPerOp": 114.91,
-          "allocsPerOp": 78.02666666666667,
-          "bytesAllocatedPerOp": 30682.48
+          "meanUs": 109.89442999999994,
+          "p50Us": 109.041,
+          "p95Us": 112.333,
+          "p99Us": 154.584,
+          "opsPerSec": 9095.985201923595,
+          "cpuUsPerOp": 111.15666666666667,
+          "allocsPerOp": 78.00333333333333,
+          "bytesAllocatedPerOp": 30664.16
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 62.74236666666666,
-          "p50Us": 60.416,
-          "p95Us": 63.708,
-          "p99Us": 100.625,
-          "opsPerSec": 15926.595806410529,
-          "cpuUsPerOp": 63.836666666666666,
-          "allocsPerOp": 78.01666666666667,
-          "bytesAllocatedPerOp": 21232.693333333333
+          "meanUs": 67.62693333333337,
+          "p50Us": 60.875,
+          "p95Us": 103.417,
+          "p99Us": 183.125,
+          "opsPerSec": 14773.624490611584,
+          "cpuUsPerOp": 67.59666666666666,
+          "allocsPerOp": 78.00333333333333,
+          "bytesAllocatedPerOp": 21232.16
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 58.36737000000001,
-          "p50Us": 54,
-          "p95Us": 65.75,
-          "p99Us": 140.75,
-          "opsPerSec": 17118.687512510907,
-          "cpuUsPerOp": 61.24666666666667,
-          "allocsPerOp": 10,
-          "bytesAllocatedPerOp": 37256
+          "meanUs": 82.15544666666668,
+          "p50Us": 55.167,
+          "p95Us": 178.542,
+          "p99Us": 280.291,
+          "opsPerSec": 12161.731078099758,
+          "cpuUsPerOp": 69.72333333333333,
+          "allocsPerOp": 10.006666666666666,
+          "bytesAllocatedPerOp": 37256.746666666666
         }
       },
       "links": [
@@ -391,36 +391,36 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 72.36723666666666,
-          "p50Us": 71.833,
-          "p95Us": 74.625,
-          "p99Us": 77.458,
-          "opsPerSec": 13810.882975784918,
-          "cpuUsPerOp": 73.97,
-          "allocsPerOp": 78,
-          "bytesAllocatedPerOp": 20936
+          "meanUs": 69.98122666666667,
+          "p50Us": 68.708,
+          "p95Us": 72.667,
+          "p99Us": 76.625,
+          "opsPerSec": 14282.228741795157,
+          "cpuUsPerOp": 70.79333333333334,
+          "allocsPerOp": 78.00333333333333,
+          "bytesAllocatedPerOp": 20936.053333333333
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 41.330236666666686,
-          "p50Us": 40.125,
-          "p95Us": 41.833,
-          "p99Us": 82.5,
-          "opsPerSec": 24170.56490880325,
-          "cpuUsPerOp": 42.84,
+          "meanUs": 38.64038666666668,
+          "p50Us": 37.833,
+          "p95Us": 39.75,
+          "p99Us": 43.416,
+          "opsPerSec": 25850.92632485997,
+          "cpuUsPerOp": 39.56666666666667,
           "allocsPerOp": 78,
           "bytesAllocatedPerOp": 15728
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 36.268480000000025,
-          "p50Us": 34.875,
-          "p95Us": 38.291,
-          "p99Us": 65.708,
-          "opsPerSec": 27540.096544562446,
-          "cpuUsPerOp": 37.86333333333334,
-          "allocsPerOp": 10,
-          "bytesAllocatedPerOp": 22664
+          "meanUs": 33.7768133333333,
+          "p50Us": 33.25,
+          "p95Us": 34.542,
+          "p99Us": 37.5,
+          "opsPerSec": 29571.82365099255,
+          "cpuUsPerOp": 34.59,
+          "allocsPerOp": 10.003333333333334,
+          "bytesAllocatedPerOp": 22664.16
         }
       },
       "links": [
@@ -494,34 +494,34 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 167.83554333333328,
-          "p50Us": 118.166,
-          "p95Us": 336.458,
-          "p99Us": 391.792,
-          "opsPerSec": 5954.704586807713,
-          "cpuUsPerOp": 160.10666666666665,
+          "meanUs": 113.29055666666669,
+          "p50Us": 112.375,
+          "p95Us": 116.833,
+          "p99Us": 138.875,
+          "opsPerSec": 8823.918702295688,
+          "cpuUsPerOp": 114.05,
           "allocsPerOp": 96,
           "bytesAllocatedPerOp": 22064
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 89.80761333333336,
-          "p50Us": 82.125,
-          "p95Us": 127.875,
-          "p99Us": 253.792,
-          "opsPerSec": 11129.058160049879,
-          "cpuUsPerOp": 89.29333333333334,
-          "allocsPerOp": 93.00333333333333,
-          "bytesAllocatedPerOp": 16696.373333333333
+          "meanUs": 79.38568333333335,
+          "p50Us": 78.5,
+          "p95Us": 82.417,
+          "p99Us": 88.583,
+          "opsPerSec": 12591.11085201403,
+          "cpuUsPerOp": 80.24333333333334,
+          "allocsPerOp": 93.00666666666666,
+          "bytesAllocatedPerOp": 16696.533333333333
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 46.43248333333336,
-          "p50Us": 43.916,
-          "p95Us": 45.666,
-          "p99Us": 162.416,
-          "opsPerSec": 21514.437083718054,
-          "cpuUsPerOp": 48.79666666666667,
+          "meanUs": 42.90808000000005,
+          "p50Us": 41.958,
+          "p95Us": 44.417,
+          "p99Us": 66.042,
+          "opsPerSec": 23282.661208176094,
+          "cpuUsPerOp": 43.95,
           "allocsPerOp": 20.003333333333334,
           "bytesAllocatedPerOp": 25000.373333333333
         }
@@ -597,34 +597,34 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 137.34138000000013,
-          "p50Us": 131.625,
-          "p95Us": 137.542,
-          "p99Us": 331.583,
-          "opsPerSec": 7278.881235954034,
-          "cpuUsPerOp": 137.53,
-          "allocsPerOp": 89,
-          "bytesAllocatedPerOp": 21456
+          "meanUs": 163.27860000000007,
+          "p50Us": 135.958,
+          "p95Us": 407,
+          "p99Us": 530.041,
+          "opsPerSec": 6121.12169555071,
+          "cpuUsPerOp": 156.20666666666668,
+          "allocsPerOp": 89.00333333333333,
+          "bytesAllocatedPerOp": 21456.373333333333
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 101.46085666666669,
-          "p50Us": 99.5,
-          "p95Us": 106.416,
-          "p99Us": 133,
-          "opsPerSec": 9852.162715560804,
-          "cpuUsPerOp": 103.16,
-          "allocsPerOp": 87.00333333333333,
-          "bytesAllocatedPerOp": 16120.373333333333
+          "meanUs": 98.24602999999999,
+          "p50Us": 96.625,
+          "p95Us": 104.458,
+          "p99Us": 144.5,
+          "opsPerSec": 10174.564666836763,
+          "cpuUsPerOp": 98.90333333333334,
+          "allocsPerOp": 87,
+          "bytesAllocatedPerOp": 16120
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 68.25416666666666,
-          "p50Us": 64.375,
-          "p95Us": 75.292,
-          "p99Us": 173.25,
-          "opsPerSec": 14635.544214418138,
-          "cpuUsPerOp": 68.31333333333333,
+          "meanUs": 64.19621333333329,
+          "p50Us": 62.75,
+          "p95Us": 68.334,
+          "p99Us": 100.458,
+          "opsPerSec": 15564.40420757727,
+          "cpuUsPerOp": 64.53333333333333,
           "allocsPerOp": 17,
           "bytesAllocatedPerOp": 24760
         }
@@ -700,36 +700,36 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 61.178743333333394,
-          "p50Us": 60.375,
-          "p95Us": 61.334,
-          "p99Us": 67.167,
-          "opsPerSec": 16334.049163963473,
-          "cpuUsPerOp": 61.126666666666665,
+          "meanUs": 91.49290666666668,
+          "p50Us": 60.708,
+          "p95Us": 162.125,
+          "p99Us": 408.167,
+          "opsPerSec": 10923.937533283872,
+          "cpuUsPerOp": 65.02,
           "allocsPerOp": 103,
           "bytesAllocatedPerOp": 8232
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 60.00165000000001,
-          "p50Us": 59.458,
-          "p95Us": 62.459,
-          "p99Us": 64.833,
-          "opsPerSec": 16655.48620889655,
-          "cpuUsPerOp": 60.11666666666667,
+          "meanUs": 75.68649666666667,
+          "p50Us": 61.625,
+          "p95Us": 175.375,
+          "p99Us": 291.542,
+          "opsPerSec": 13199.19025607617,
+          "cpuUsPerOp": 70.98333333333333,
           "allocsPerOp": 105,
           "bytesAllocatedPerOp": 8384
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 28.56580666666664,
-          "p50Us": 28.292,
-          "p95Us": 30.666,
-          "p99Us": 31.208,
-          "opsPerSec": 34958.24703501628,
-          "cpuUsPerOp": 28.716666666666665,
-          "allocsPerOp": 9,
-          "bytesAllocatedPerOp": 488
+          "meanUs": 118.34342999999998,
+          "p50Us": 30.667,
+          "p95Us": 126.25,
+          "p99Us": 516.25,
+          "opsPerSec": 8443.737309590559,
+          "cpuUsPerOp": 51.39666666666667,
+          "allocsPerOp": 9.003333333333334,
+          "bytesAllocatedPerOp": 488.05333333333334
         }
       },
       "links": [
@@ -803,36 +803,36 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 105.0508,
-          "p50Us": 104.791,
-          "p95Us": 107,
-          "p99Us": 114.75,
-          "opsPerSec": 9515.515015514413,
-          "cpuUsPerOp": 105.87666666666667,
+          "meanUs": 177.16931333333335,
+          "p50Us": 105.584,
+          "p95Us": 346.75,
+          "p99Us": 2105.5,
+          "opsPerSec": 5641.169813897244,
+          "cpuUsPerOp": 129.37333333333333,
           "allocsPerOp": 4,
           "bytesAllocatedPerOp": 13640
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 56.64026666666666,
-          "p50Us": 55.709,
-          "p95Us": 58.167,
-          "p99Us": 113.5,
-          "opsPerSec": 17642.99367022316,
-          "cpuUsPerOp": 57.336666666666666,
+          "meanUs": 105.56710000000002,
+          "p50Us": 56.5,
+          "p95Us": 194.666,
+          "p99Us": 452.334,
+          "opsPerSec": 9465.77530615867,
+          "cpuUsPerOp": 69.9,
           "allocsPerOp": 4,
           "bytesAllocatedPerOp": 12744
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 52.047049999999984,
-          "p50Us": 51.334,
-          "p95Us": 53.083,
-          "p99Us": 64.333,
-          "opsPerSec": 19198.669301833354,
-          "cpuUsPerOp": 52.97666666666667,
-          "allocsPerOp": 4,
-          "bytesAllocatedPerOp": 15432
+          "meanUs": 165.77485333333334,
+          "p50Us": 133.791,
+          "p95Us": 279.083,
+          "p99Us": 684.125,
+          "opsPerSec": 6027.303685696204,
+          "cpuUsPerOp": 112.03666666666666,
+          "allocsPerOp": 4.003333333333333,
+          "bytesAllocatedPerOp": 15432.373333333333
         }
       },
       "links": [
@@ -895,6 +895,109 @@
     },
     {
       "kind": "kem",
+      "algorithm": "ml-kem-512",
+      "family": "pqc",
+      "standard": "FIPS 203 (CIRCL)",
+      "sizes": {
+        "publicKey": 800,
+        "privateKey": 1632,
+        "ciphertext": 768
+      },
+      "ops": {
+        "decapsulate": {
+          "iterations": 300,
+          "meanUs": 33.09791666666667,
+          "p50Us": 25.916,
+          "p95Us": 64.917,
+          "p99Us": 85.208,
+          "opsPerSec": 30164.899439274737,
+          "cpuUsPerOp": 32.46666666666667,
+          "allocsPerOp": 4,
+          "bytesAllocatedPerOp": 4336
+        },
+        "encapsulate": {
+          "iterations": 300,
+          "meanUs": 33.40334999999998,
+          "p50Us": 19.417,
+          "p95Us": 55.833,
+          "p99Us": 251.583,
+          "opsPerSec": 29889.287091683695,
+          "cpuUsPerOp": 22.84,
+          "allocsPerOp": 4,
+          "bytesAllocatedPerOp": 4048
+        },
+        "keygen": {
+          "iterations": 300,
+          "meanUs": 19.888623333333342,
+          "p50Us": 18.375,
+          "p95Us": 22.209,
+          "p99Us": 63.625,
+          "opsPerSec": 50171.41901496781,
+          "cpuUsPerOp": 19.666666666666668,
+          "allocsPerOp": 7,
+          "bytesAllocatedPerOp": 7104
+        }
+      },
+      "links": [
+        {
+          "link": "geo-ka",
+          "trials": 2000,
+          "meanMs": 601.2593680000098,
+          "p50Ms": 600.6592,
+          "p95Ms": 600.6592,
+          "p99Ms": 600.6592,
+          "payloadBytes": 1568,
+          "meanWireBytes": 1648.42,
+          "meanRetransmits": 0.0005
+        },
+        {
+          "link": "leo-sband",
+          "trials": 2000,
+          "meanMs": 82.072375,
+          "p50Ms": 80.5,
+          "p95Ms": 80.5,
+          "p99Ms": 165.25,
+          "payloadBytes": 1568,
+          "meanWireBytes": 1630.796,
+          "meanRetransmits": 0.0185
+        },
+        {
+          "link": "leo-uhf",
+          "trials": 2000,
+          "meanMs": 1494.1533329770468,
+          "p50Ms": 1453.333333,
+          "p95Ms": 1713.333333,
+          "p99Ms": 1960,
+          "payloadBytes": 1568,
+          "meanWireBytes": 1729.72,
+          "meanRetransmits": 0.159
+        },
+        {
+          "link": "leo-xband",
+          "trials": 2000,
+          "meanMs": 25.288747199998742,
+          "p50Ms": 25.26368,
+          "p95Ms": 25.26368,
+          "p99Ms": 25.26368,
+          "payloadBytes": 1568,
+          "meanWireBytes": 1648.42,
+          "meanRetransmits": 0.0005
+        },
+        {
+          "link": "terrestrial",
+          "trials": 2000,
+          "meanMs": 10.131839999999661,
+          "p50Ms": 10.13184,
+          "p95Ms": 10.13184,
+          "p99Ms": 10.13184,
+          "payloadBytes": 1568,
+          "meanWireBytes": 1648,
+          "meanRetransmits": 0
+        }
+      ]
+    },
+    {
+      "kind": "kem",
       "algorithm": "ml-kem-768",
       "family": "pqc",
       "standard": "FIPS 203",
@@ -906,34 +1009,34 @@
       "ops": {
         "decapsulate": {
           "iterations": 300,
-          "meanUs": 66.65071000000002,
-          "p50Us": 66.208,
-          "p95Us": 69.125,
-          "p99Us": 72.084,
-          "opsPerSec": 14995.344695239362,
-          "cpuUsPerOp": 66.83,
+          "meanUs": 66.33988333333332,
+          "p50Us": 65.375,
+          "p95Us": 70.583,
+          "p99Us": 76.125,
+          "opsPerSec": 15065.471526158379,
+          "cpuUsPerOp": 66.43,
           "allocsPerOp": 4,
           "bytesAllocatedPerOp": 8264
         },
         "encapsulate": {
           "iterations": 300,
-          "meanUs": 35.50116666666668,
-          "p50Us": 34.75,
-          "p95Us": 37.042,
-          "p99Us": 46.5,
-          "opsPerSec": 28138.629648736103,
-          "cpuUsPerOp": 35.403333333333336,
+          "meanUs": 35.77280666666665,
+          "p50Us": 35.541,
+          "p95Us": 37.75,
+          "p99Us": 38.917,
+          "opsPerSec": 27925.053995418988,
+          "cpuUsPerOp": 35.85666666666667,
           "allocsPerOp": 4,
           "bytesAllocatedPerOp": 7752
         },
         "keygen": {
           "iterations": 300,
-          "meanUs": 33.22124666666668,
-          "p50Us": 33,
-          "p95Us": 34.292,
-          "p99Us": 37.541,
-          "opsPerSec": 30068.279048062337,
-          "cpuUsPerOp": 33.36,
+          "meanUs": 43.482336666666676,
+          "p50Us": 34,
+          "p95Us": 88.625,
+          "p99Us": 141.083,
+          "opsPerSec": 22967.971852291135,
+          "cpuUsPerOp": 38.723333333333336,
           "allocsPerOp": 4,
           "bytesAllocatedPerOp": 9544
         }
@@ -997,6 +1100,109 @@
       ]
     },
     {
+      "kind": "kem",
+      "algorithm": "x-wing",
+      "family": "hybrid",
+      "standard": "draft-connolly-cfrg-xwing-kem (X25519+ML-KEM-768, CIRCL)",
+      "sizes": {
+        "publicKey": 1216,
+        "privateKey": 32,
+        "ciphertext": 1120
+      },
+      "ops": {
+        "decapsulate": {
+          "iterations": 300,
+          "meanUs": 202.09233333333333,
+          "p50Us": 106.917,
+          "p95Us": 376.375,
+          "p99Us": 710.625,
+          "opsPerSec": 4946.012868173572,
+          "cpuUsPerOp": 134.48333333333332,
+          "allocsPerOp": 6,
+          "bytesAllocatedPerOp": 8400
+        },
+        "encapsulate": {
+          "iterations": 300,
+          "meanUs": 98.82599999999994,
+          "p50Us": 84.166,
+          "p95Us": 94.417,
+          "p99Us": 167.042,
+          "opsPerSec": 10113.652166217875,
+          "cpuUsPerOp": 85.98333333333333,
+          "allocsPerOp": 4,
+          "bytesAllocatedPerOp": 7792
+        },
+        "keygen": {
+          "iterations": 300,
+          "meanUs": 71.78835333333338,
+          "p50Us": 50.708,
+          "p95Us": 90.125,
+          "p99Us": 235.334,
+          "opsPerSec": 13915.060153645456,
+          "cpuUsPerOp": 53.32333333333333,
+          "allocsPerOp": 9,
+          "bytesAllocatedPerOp": 9792
+        }
+      },
+      "links": [
+        {
+          "link": "geo-ka",
+          "trials": 2000,
+          "meanMs": 601.5666502000199,
+          "p50Ms": 600.966399,
+          "p95Ms": 600.966399,
+          "p99Ms": 600.966399,
+          "payloadBytes": 2336,
+          "meanWireBytes": 2416.628,
+          "meanRetransmits": 0.0005
+        },
+        {
+          "link": "leo-sband",
+          "trials": 2000,
+          "meanMs": 108.92675,
+          "p50Ms": 106,
+          "p95Ms": 106,
+          "p99Ms": 185.75,
+          "payloadBytes": 2336,
+          "meanWireBytes": 2454.616,
+          "meanRetransmits": 0.037
+        },
+        {
+          "link": "leo-uhf",
+          "trials": 2000,
+          "meanMs": 2191.144999696037,
+          "p50Ms": 2133.333333,
+          "p95Ms": 2413.333333,
+          "p99Ms": 2675,
+          "payloadBytes": 2336,
+          "meanWireBytes": 2560.83,
+          "meanRetransmits": 0.214
+        },
+        {
+          "link": "leo-xband",
+          "trials": 2000,
+          "meanMs": 25.41166047999945,
+          "p50Ms": 25.38656,
+          "p95Ms": 25.38656,
+          "p99Ms": 25.38656,
+          "payloadBytes": 2336,
+          "meanWireBytes": 2416.628,
+          "meanRetransmits": 0.0005
+        },
+        {
+          "link": "terrestrial",
+          "trials": 2000,
+          "meanMs": 10.193279999999781,
+          "p50Ms": 10.19328,
+          "p95Ms": 10.19328,
+          "p99Ms": 10.19328,
+          "payloadBytes": 2336,
+          "meanWireBytes": 2416,
+          "meanRetransmits": 0
+        }
+      ]
+    },
+    {
       "kind": "sig",
       "algorithm": "ecdsa-p256",
       "family": "classical",
@@ -1004,39 +1210,39 @@
       "sizes": {
         "publicKey": 91,
         "privateKey": 138,
-        "signature": 72
+        "signature": 71
       },
       "ops": {
         "keygen": {
           "iterations": 300,
-          "meanUs": 12.496019999999993,
-          "p50Us": 12.375,
-          "p95Us": 13.084,
-          "p99Us": 14.916,
-          "opsPerSec": 79796.06254308988,
-          "cpuUsPerOp": 12.586666666666666,
-          "allocsPerOp": 98.36,
-          "bytesAllocatedPerOp": 4474.666666666667
+          "meanUs": 15.130423333333338,
+          "p50Us": 12.834,
+          "p95Us": 29.792,
+          "p99Us": 44.125,
+          "opsPerSec": 65510.52240929359,
+          "cpuUsPerOp": 14.83,
+          "allocsPerOp": 98.38,
+          "bytesAllocatedPerOp": 4477.493333333333
         },
         "sign": {
           "iterations": 300,
-          "meanUs": 28.727460000000004,
-          "p50Us": 28.625,
-          "p95Us": 29.334,
-          "p99Us": 31.791,
-          "opsPerSec": 34760.9460770824,
-          "cpuUsPerOp": 28.786666666666665,
-          "allocsPerOp": 95.39666666666666,
-          "bytesAllocatedPerOp": 7886.826666666667
+          "meanUs": 37.10313666666668,
+          "p50Us": 30.208,
+          "p95Us": 65.334,
+          "p99Us": 138.625,
+          "opsPerSec": 26910.354880304985,
+          "cpuUsPerOp": 34.95666666666666,
+          "allocsPerOp": 95.40666666666667,
+          "bytesAllocatedPerOp": 7887.68
         },
         "verify": {
           "iterations": 300,
-          "meanUs": 44.72414666666668,
-          "p50Us": 44.833,
-          "p95Us": 45.625,
-          "p99Us": 47.459,
-          "opsPerSec": 22338.326917393537,
-          "cpuUsPerOp": 44.833333333333336,
+          "meanUs": 72.22087000000003,
+          "p50Us": 45.416,
+          "p95Us": 172.167,
+          "p99Us": 398.959,
+          "opsPerSec": 12199.729580794112,
+          "cpuUsPerOp": 60.57666666666667,
           "allocsPerOp": 20,
           "bytesAllocatedPerOp": 1240
         }
@@ -1045,56 +1251,56 @@
         {
           "link": "geo-ka",
           "trials": 2000,
-          "meanMs": 300.0960000000094,
-          "p50Ms": 300.096,
-          "p95Ms": 300.096,
-          "p99Ms": 300.096,
-          "payloadBytes": 200,
-          "meanWireBytes": 240,
+          "meanMs": 300.0956000000005,
+          "p50Ms": 300.0956,
+          "p95Ms": 300.0956,
+          "p99Ms": 300.0956,
+          "payloadBytes": 199,
+          "meanWireBytes": 239,
           "meanRetransmits": 0
         },
         {
           "link": "leo-sband",
           "trials": 2000,
-          "meanMs": 22.7705,
-          "p50Ms": 22,
-          "p95Ms": 22,
-          "p99Ms": 89,
-          "payloadBytes": 200,
-          "meanWireBytes": 226.576,
+          "meanMs": 22.738890625,
+          "p50Ms": 21.96875,
+          "p95Ms": 21.96875,
+          "p99Ms": 88.9375,
+          "payloadBytes": 199,
+          "meanWireBytes": 225.5645,
           "meanRetransmits": 0.0115
         },
         {
           "link": "leo-uhf",
           "trials": 2000,
-          "meanMs": 205.72,
-          "p50Ms": 200,
-          "p95Ms": 200,
-          "p99Ms": 460,
-          "payloadBytes": 200,
-          "meanWireBytes": 220.752,
+          "meanMs": 204.86833267399456,
+          "p50Ms": 199.166666,
+          "p95Ms": 199.166666,
+          "p99Ms": 458.333333,
+          "payloadBytes": 199,
+          "meanWireBytes": 219.73,
           "meanRetransmits": 0.022
         },
         {
           "link": "leo-xband",
           "trials": 2000,
-          "meanMs": 12.538400000000314,
-          "p50Ms": 12.5384,
-          "p95Ms": 12.5384,
-          "p99Ms": 12.5384,
-          "payloadBytes": 200,
-          "meanWireBytes": 240,
+          "meanMs": 12.538240000000506,
+          "p50Ms": 12.53824,
+          "p95Ms": 12.53824,
+          "p99Ms": 12.53824,
+          "payloadBytes": 199,
+          "meanWireBytes": 239,
           "meanRetransmits": 0
         },
         {
           "link": "terrestrial",
           "trials": 2000,
-          "meanMs": 5.019200000000037,
-          "p50Ms": 5.0192,
-          "p95Ms": 5.0192,
-          "p99Ms": 5.0192,
-          "payloadBytes": 200,
-          "meanWireBytes": 240,
+          "meanMs": 5.019120000000107,
+          "p50Ms": 5.01912,
+          "p95Ms": 5.01912,
+          "p99Ms": 5.01912,
+          "payloadBytes": 199,
+          "meanWireBytes": 239,
           "meanRetransmits": 0
         }
       ]
@@ -1112,34 +1318,34 @@
       "ops": {
         "keygen": {
           "iterations": 300,
-          "meanUs": 12.472893333333326,
-          "p50Us": 12.458,
-          "p95Us": 12.625,
-          "p99Us": 12.75,
-          "opsPerSec": 79948.49185164971,
-          "cpuUsPerOp": 12.52,
+          "meanUs": 17.18704333333334,
+          "p50Us": 12.833,
+          "p95Us": 32.25,
+          "p99Us": 38.791,
+          "opsPerSec": 58027.55070737519,
+          "cpuUsPerOp": 14.95,
           "allocsPerOp": 3,
           "bytesAllocatedPerOp": 128
         },
         "sign": {
           "iterations": 300,
-          "meanUs": 28.843199999999992,
-          "p50Us": 28.041,
-          "p95Us": 35.208,
-          "p99Us": 35.542,
-          "opsPerSec": 34598.74794050953,
-          "cpuUsPerOp": 29.04,
-          "allocsPerOp": 8.373333333333333,
-          "bytesAllocatedPerOp": 427.73333333333335
+          "meanUs": 49.11362666666667,
+          "p50Us": 30.708,
+          "p95Us": 79.709,
+          "p99Us": 95.125,
+          "opsPerSec": 20332.090816672313,
+          "cpuUsPerOp": 48.18666666666667,
+          "allocsPerOp": 8.363333333333333,
+          "bytesAllocatedPerOp": 426.1333333333333
         },
         "verify": {
           "iterations": 300,
-          "meanUs": 32.59912,
-          "p50Us": 32.208,
-          "p95Us": 33.083,
-          "p99Us": 36.5,
-          "opsPerSec": 30639.07910366804,
-          "cpuUsPerOp": 32.70333333333333,
+          "meanUs": 38.82611333333334,
+          "p50Us": 33.667,
+          "p95Us": 88.542,
+          "p99Us": 98.584,
+          "opsPerSec": 25718.87690122511,
+          "cpuUsPerOp": 37.71666666666667,
           "allocsPerOp": 0,
           "bytesAllocatedPerOp": 0
         }
@@ -1215,34 +1421,34 @@
       "ops": {
         "keygen": {
           "iterations": 300,
-          "meanUs": 151.56962666666672,
-          "p50Us": 145.834,
-          "p95Us": 198.666,
-          "p99Us": 266.417,
-          "opsPerSec": 6595.883021311057,
-          "cpuUsPerOp": 161.47,
-          "allocsPerOp": 9.006666666666666,
-          "bytesAllocatedPerOp": 200944.74666666667
+          "meanUs": 159.0883133333333,
+          "p50Us": 149.625,
+          "p95Us": 230.833,
+          "p99Us": 326.042,
+          "opsPerSec": 6284.027485163201,
+          "cpuUsPerOp": 169.68,
+          "allocsPerOp": 9.02,
+          "bytesAllocatedPerOp": 200946.02666666667
         },
         "sign": {
           "iterations": 300,
-          "meanUs": 512.0252433333334,
-          "p50Us": 421.334,
-          "p95Us": 1162.75,
-          "p99Us": 1617,
-          "opsPerSec": 1952.8362955299551,
-          "cpuUsPerOp": 522.8366666666667,
-          "allocsPerOp": 15.423333333333334,
-          "bytesAllocatedPerOp": 204209.78666666665
+          "meanUs": 600.3212166666665,
+          "p50Us": 484.375,
+          "p95Us": 1359.666,
+          "p99Us": 2214.209,
+          "opsPerSec": 1665.5123740629758,
+          "cpuUsPerOp": 557.5866666666667,
+          "allocsPerOp": 15.296666666666667,
+          "bytesAllocatedPerOp": 204174.82666666666
         },
         "verify": {
           "iterations": 300,
-          "meanUs": 128.6883166666666,
-          "p50Us": 128.125,
-          "p95Us": 130.208,
-          "p99Us": 152.833,
-          "opsPerSec": 7767.895288771507,
-          "cpuUsPerOp": 128.75666666666666,
+          "meanUs": 137.61098666666678,
+          "p50Us": 130.458,
+          "p95Us": 150.292,
+          "p99Us": 322.125,
+          "opsPerSec": 7264.142377190593,
+          "cpuUsPerOp": 133.00333333333333,
           "allocsPerOp": 2,
           "bytesAllocatedPerOp": 224
         }
@@ -1318,34 +1524,34 @@
       "ops": {
         "keygen": {
           "iterations": 300,
-          "meanUs": 77.36760666666663,
-          "p50Us": 72.5,
-          "p95Us": 107.667,
-          "p99Us": 143.542,
-          "opsPerSec": 12918.57529645439,
-          "cpuUsPerOp": 84.19,
-          "allocsPerOp": 4,
-          "bytesAllocatedPerOp": 198048
+          "meanUs": 82.9176200000001,
+          "p50Us": 75.209,
+          "p95Us": 142.042,
+          "p99Us": 198.834,
+          "opsPerSec": 12053.880847387823,
+          "cpuUsPerOp": 92.50666666666666,
+          "allocsPerOp": 4.01,
+          "bytesAllocatedPerOp": 198049.12
         },
         "sign": {
           "iterations": 300,
-          "meanUs": 294.9352466666666,
-          "p50Us": 230.125,
-          "p95Us": 623.125,
-          "p99Us": 934.625,
-          "opsPerSec": 3390.0763177370727,
-          "cpuUsPerOp": 305.01,
-          "allocsPerOp": 4,
-          "bytesAllocatedPerOp": 199312
+          "meanUs": 290.6722266666666,
+          "p50Us": 228.834,
+          "p95Us": 681.292,
+          "p99Us": 873.875,
+          "opsPerSec": 3439.725968497843,
+          "cpuUsPerOp": 302.26666666666665,
+          "allocsPerOp": 4.01,
+          "bytesAllocatedPerOp": 199313.12
         },
         "verify": {
           "iterations": 300,
-          "meanUs": 59.66476333333335,
-          "p50Us": 59.209,
-          "p95Us": 62.083,
-          "p99Us": 66.459,
-          "opsPerSec": 16750.613295788135,
-          "cpuUsPerOp": 59.81666666666667,
+          "meanUs": 60.38497000000002,
+          "p50Us": 60.416,
+          "p95Us": 63.625,
+          "p99Us": 70.833,
+          "opsPerSec": 16550.126194712233,
+          "cpuUsPerOp": 60.6,
           "allocsPerOp": 0,
           "bytesAllocatedPerOp": 0
         }
@@ -1421,34 +1627,34 @@
       "ops": {
         "keygen": {
           "iterations": 300,
-          "meanUs": 142.9236099999999,
-          "p50Us": 133.208,
-          "p95Us": 185,
-          "p99Us": 245.292,
-          "opsPerSec": 6994.555903988063,
-          "cpuUsPerOp": 149.21333333333334,
-          "allocsPerOp": 4,
-          "bytesAllocatedPerOp": 198688
+          "meanUs": 136.07194666666666,
+          "p50Us": 130.166,
+          "p95Us": 195.708,
+          "p99Us": 223.417,
+          "opsPerSec": 7346.908788127395,
+          "cpuUsPerOp": 143.80333333333334,
+          "allocsPerOp": 4.01,
+          "bytesAllocatedPerOp": 198689.12
         },
         "sign": {
           "iterations": 300,
-          "meanUs": 481.87052000000006,
-          "p50Us": 391.5,
-          "p95Us": 1199.083,
-          "p99Us": 1799.291,
-          "opsPerSec": 2075.0015106010997,
-          "cpuUsPerOp": 488.63666666666666,
-          "allocsPerOp": 4.006666666666667,
-          "bytesAllocatedPerOp": 200080.74666666667
+          "meanUs": 515.3332966666667,
+          "p50Us": 405.708,
+          "p95Us": 1131.625,
+          "p99Us": 1674.084,
+          "opsPerSec": 1940.2782358990278,
+          "cpuUsPerOp": 522.0633333333334,
+          "allocsPerOp": 4.003333333333333,
+          "bytesAllocatedPerOp": 200080.37333333332
         },
         "verify": {
           "iterations": 300,
-          "meanUs": 93.3601266666666,
-          "p50Us": 92.875,
-          "p95Us": 95.917,
-          "p99Us": 100.541,
-          "opsPerSec": 10707.163538539098,
-          "cpuUsPerOp": 93.50666666666666,
+          "meanUs": 114.70916666666665,
+          "p50Us": 96.625,
+          "p95Us": 150.916,
+          "p99Us": 589.084,
+          "opsPerSec": 8713.932488808043,
+          "cpuUsPerOp": 99.21,
           "allocsPerOp": 0,
           "bytesAllocatedPerOp": 0
         }
@@ -1524,34 +1730,34 @@
       "ops": {
         "keygen": {
           "iterations": 300,
-          "meanUs": 191.7216333333334,
-          "p50Us": 179.583,
-          "p95Us": 250.834,
-          "p99Us": 513.875,
-          "opsPerSec": 5214.715928349803,
-          "cpuUsPerOp": 199.68333333333334,
-          "allocsPerOp": 4,
-          "bytesAllocatedPerOp": 199328
+          "meanUs": 188.18050999999986,
+          "p50Us": 180,
+          "p95Us": 240.333,
+          "p99Us": 367.458,
+          "opsPerSec": 5312.767021884173,
+          "cpuUsPerOp": 197.02666666666667,
+          "allocsPerOp": 4.013333333333334,
+          "bytesAllocatedPerOp": 199329.49333333335
         },
         "sign": {
           "iterations": 300,
-          "meanUs": 569.9341433333335,
-          "p50Us": 493,
-          "p95Us": 1204.5,
-          "p99Us": 1870.667,
-          "opsPerSec": 1754.4291382328286,
-          "cpuUsPerOp": 585.77,
+          "meanUs": 573.1249033333336,
+          "p50Us": 480.458,
+          "p95Us": 1164.458,
+          "p99Us": 1546.25,
+          "opsPerSec": 1744.6708114113267,
+          "cpuUsPerOp": 581.2266666666667,
           "allocsPerOp": 4.01,
           "bytesAllocatedPerOp": 201489.12
         },
         "verify": {
           "iterations": 300,
-          "meanUs": 156.16528666666676,
-          "p50Us": 154.75,
-          "p95Us": 164.125,
-          "p99Us": 195.75,
-          "opsPerSec": 6401.7241977172525,
-          "cpuUsPerOp": 156.26,
+          "meanUs": 182.92514666666662,
+          "p50Us": 155.459,
+          "p95Us": 303.5,
+          "p99Us": 670.292,
+          "opsPerSec": 5462.81834664962,
+          "cpuUsPerOp": 162.5,
           "allocsPerOp": 0,
           "bytesAllocatedPerOp": 0
         }
@@ -1616,5 +1822,5 @@
     }
   ],
   "schema": "scirf.pqc-benchmark/v1",
-  "timestamp": "2026-12-13T05:48:09Z"
+  "timestamp": "2026-12-13T08:13:33Z"
 }

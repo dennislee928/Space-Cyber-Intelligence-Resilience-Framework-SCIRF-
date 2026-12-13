@@ -35,7 +35,7 @@
         "geofence_p_min": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.01},
         "geoai_target_fpr": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.02},
         "erh_threshold": {"type": "number", "minimum": 0, "maximum": 100, "default": 70},
-        "erh_backend": {"enum": ["engine", "surrogate"], "default": "engine"},
+        "erh_backend": {"enum": ["engine", "node", "surrogate"], "default": "engine"},
         "agent_guard_backend": {"enum": ["afg", "builtin"], "default": "afg"},
         "replay_window_s": {"type": "number", "minimum": 1, "default": 120}
       },

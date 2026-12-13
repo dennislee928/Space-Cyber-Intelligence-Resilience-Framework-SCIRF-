@@ -1,0 +1,72 @@
+# SCIRF live lab. actinspace.org services are built from the commit pinned in
+# integration/module-lock.yaml (C1_COMMIT); use `make live-up`, which sets it.
+# Host ports bind to 127.0.0.1 (18081 ttc, 18083 soc, 18085 gateway, 18090 crypto;
+# override with SCIRF_*_PORT). Lab use only.
+name: scirf-lab
+
+# actinspace's own Dockerfiles at the pinned commit use golang:1.23 while its
+# go.mod requires Go >= 1.24, so they do not build. SCIRF does not modify
+# actinspace; instead this inline Dockerfile builds the same unmodified source
+# with Go 1.24 (CGO on for the SQLite-backed services, as upstream does).
+x-actinspace: &actinspace
+  context: https://github.com/dennislee928/actinspace.org.git#${C1_COMMIT:?run via make live-up}
+  dockerfile_inline: |
+    FROM golang:1.24-alpine AS build
+    RUN apk add --no-cache gcc musl-dev
+    WORKDIR /app
+    COPY go.mod go.sum* ./
+    RUN go mod download
+    COPY . .
+    ARG CMD_PATH
+    ARG CGO=0
+    RUN cd "$$CMD_PATH" && CGO_ENABLED=$$CGO GOOS=linux go build -o /service .
+    FROM alpine:3.21
+    RUN apk --no-cache add ca-certificates sqlite wget
+    WORKDIR /root/
+    COPY --from=build /service /usr/local/bin/service
+    CMD ["service"]
+
+services:
+  space-soc-backend:
+    build: {<<: *actinspace, args: {CMD_PATH: space-soc/backend/cmd/space-soc, CGO: "1"}}
+    environment: [PORT=8080, DATABASE_URL=]
+    ports: ["127.0.0.1:${SCIRF_SOC_PORT:-18083}:8080"]
+    healthcheck: &hc
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8080/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  ota-controller:
+    build: {<<: *actinspace, args: {CMD_PATH: supply-chain/ota-controller/cmd/ota-controller, CGO: "1"}}
+    environment: [PORT=8084, SPACE_SOC_URL=http://space-soc-backend:8080]
+    depends_on: [space-soc-backend]
+
+  satellite-sim:
+    build: {<<: *actinspace, args: {CMD_PATH: satellite-sim/cmd/satellite-sim}}
+    environment: [PORT=8082, OTA_CONTROLLER_URL=http://ota-controller:8084, VERSION=v1.0.0]
+    depends_on: [ota-controller]
+
+  ttc-gateway:
+    build: {<<: *actinspace, args: {CMD_PATH: ttc-gateway/cmd/ttc-gateway}}
+    environment: [PORT=8081, SATELLITE_SIM_URL=http://satellite-sim:8082, SPACE_SOC_URL=http://space-soc-backend:8080]
+    ports: ["127.0.0.1:${SCIRF_TTC_PORT:-18081}:8081"]
+    depends_on: [satellite-sim, space-soc-backend]
+
+  scirf-crypto:
+    build: {context: ../crypto}
+    ports: ["127.0.0.1:${SCIRF_CRYPTO_PORT:-18090}:8090"]
+
+  scirf-gateway:
+    build: {context: .., dockerfile: Dockerfile}
+    command: ["gateway", "${SCIRF_EXPERIMENT:-E5}", "--host", "0.0.0.0", "--port", "8085"]
+    environment:
+      - TTC_GATEWAY_URL=http://ttc-gateway:8081
+      - SPACE_SOC_URL=http://space-soc-backend:8080
+      - SCIRF_CRYPTO_URL=http://scirf-crypto:8090
+      - SCIRF_AGENT_GUARD_BACKEND=builtin   # afg is not in the image; parity-tested against afg
+    ports: ["127.0.0.1:${SCIRF_GATEWAY_PORT:-18085}:8085"]
+    depends_on:
+      space-soc-backend: {condition: service_healthy}
+      ttc-gateway: {condition: service_started}
+      scirf-crypto: {condition: service_started}

@@ -57,15 +57,25 @@ def cmd_validate(_a) -> int:
     for name in contracts.NAMES:
         contracts.validator(name)
     print(f"✓ {len(contracts.NAMES)} contract schemas well-formed")
-    registry.load()
+    from . import plugins
+
+    modules = registry.load()
     print("✓ module registry")
-    return 1 if bad else 0
+    problems = plugins.check_registry(modules)
+    for p in problems:
+        print(f"✗ {p}", file=sys.stderr)
+    if not problems:
+        print(f"✓ {len(plugins.discover())} adapter plugins serve all {len(modules)} registry modules")
+    return 1 if bad or problems else 0
 
 
 def cmd_run(a) -> int:
     from .orchestrator import experiment
 
     cfg = experiment.resolve(experiment.find(a.experiment))
+    if a.live:  # same experiment, replayed through the running stack (deploy/compose.yaml)
+        a.seed_list = parse_seeds(a.seeds, [0])
+        return cmd_live(a)
     for seed in parse_seeds(a.seeds, cfg["seeds"]):
         r = experiment.run(cfg, seed, require_lock=not a.allow_unlocked)
         m = r.metrics
@@ -123,10 +133,18 @@ def cmd_geoai_ladder(a) -> int:
 
 def cmd_geoai_public(a) -> int:
     from .geoai import datasets
+    from .paths import RESULTS
 
-    res = datasets.evaluate_public(Path(a.path), a.dataset, label_col=a.label_col, split_col=a.split_col,
-                                   seed=a.seed)
-    print(json.dumps(res, indent=2, default=float))
+    runs = [datasets.evaluate_public(Path(a.path), a.dataset, label_col=a.label_col, split_col=a.split_col,
+                                     seed=seed) for seed in parse_seeds(a.seeds, [a.seed])]
+    doc = {"dataset": a.dataset, "source": datasets.SOURCES.get(a.dataset, {}), "runs": runs}
+    out = RESULTS / "geoai" / f"public-{a.dataset}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=2, default=float) + "\n")
+    for m in runs[0]["models"]:
+        f1 = [r["models"][m]["f1"] for r in runs]
+        print(f"{m:14s} F1 mean {sum(f1) / len(f1):.3f} over {len(runs)} seed(s)")
+    print(f"→ {rel(out)}")
     return 0
 
 
@@ -200,9 +218,14 @@ def cmd_gateway(a) -> int:
 
 def cmd_live(a) -> int:
     from . import live
+    from .paths import RESULTS
 
-    res = live.run(a.experiment, seed=a.seed, gateway_url=a.gateway, soc_url=a.soc, limit=a.limit)
-    print(json.dumps(res["metrics"], indent=2))
+    out = RESULTS / "live"
+    out.mkdir(parents=True, exist_ok=True)
+    for seed in a.seed_list if hasattr(a, "seed_list") else [a.seed]:
+        res = live.run(a.experiment, seed=seed, gateway_url=a.gateway, soc_url=a.soc, limit=a.limit)
+        (out / f"{a.experiment}-seed-{seed}.json").write_text(json.dumps({"metrics": res["metrics"]}, indent=2) + "\n")
+        print(json.dumps(res["metrics"], indent=2))
     return 0
 
 
@@ -221,6 +244,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("experiment", help="experiment id, e.g. E4")
     s.add_argument("--seeds", help="e.g. 0..9 or 1,2,3 (default: from the YAML)")
     s.add_argument("--allow-unlocked", action="store_true", help="exploratory run without a valid lock")
+    s.add_argument("--live", action="store_true", help="replay through the live lab (make live-up) instead of in-process")
+    s.add_argument("--gateway", default="http://127.0.0.1:18085", help="--live: scirf-gateway URL")
+    s.add_argument("--soc", default="http://127.0.0.1:18083", help="--live: Space-SOC URL")
+    s.add_argument("--limit", type=int, default=0, help="--live: max events (0 = all)")
     s.set_defaults(fn=cmd_run)
     s = sub.add_parser("ablate", help="run the E0–E7 matrix and write the report")
     s.add_argument("--seeds")
@@ -242,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--label-col", default=None)
     s.add_argument("--split-col", default=None)
     s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--seeds", help="model seeds, e.g. 0..9 (the train/test split is the dataset's own)")
     s.set_defaults(fn=cmd_geoai_public)
 
     s = sub.add_parser("scenario", help="export a scenario as unified SecurityEvents (JSONL)")
@@ -286,8 +314,8 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("live", help="replay a scenario through the live stack (deploy/compose.yaml)")
     s.add_argument("experiment")
     s.add_argument("--seed", type=int, default=0)
-    s.add_argument("--gateway", default="http://127.0.0.1:8085")
-    s.add_argument("--soc", default="http://127.0.0.1:8083")
+    s.add_argument("--gateway", default="http://127.0.0.1:18085")
+    s.add_argument("--soc", default="http://127.0.0.1:18083")
     s.add_argument("--limit", type=int, default=0, help="max events (0 = all)")
     s.set_defaults(fn=cmd_live)
 
