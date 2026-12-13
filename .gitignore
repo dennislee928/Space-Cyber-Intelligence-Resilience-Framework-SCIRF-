@@ -1,0 +1,8 @@
+# Private working notes (draft source material) — never commit
+.ignore/
+
+# Build outputs (produced by CI)
+build/
+
+.DS_Store
+__pycache__/
