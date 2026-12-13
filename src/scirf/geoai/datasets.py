@@ -42,7 +42,11 @@ SOURCES = {
     "opssat": {"name": "OPSSAT-AD", "doi": "10.5281/zenodo.15108715", "license": "CC BY 4.0",
                "file": "dataset.csv", "md5": "5246fdc5e4630a4cecbf7fb6bc8b795e",
                "url": "https://zenodo.org/records/15108715/files/dataset.csv"},
-    "esa-adb": {"name": "ESA Anomaly Detection Benchmark", "license": "see dataset terms"},
+    "esa-adb": {"name": "ESA Anomaly Dataset (ESA-ADB)", "doi": "10.5281/zenodo.12528696",
+                "license": "not stated on the Zenodo record",
+                "files": {"ESA-Mission1.zip": "3.8 GB", "ESA-Mission2.zip": "4.1 GB", "ESA-Mission3.zip": "3.7 GB"},
+                "note": "raw multivariate time series + anomaly intervals; needs windowing to the "
+                        "segment-level CSV this loader reads (not implemented)"},
 }
 
 
