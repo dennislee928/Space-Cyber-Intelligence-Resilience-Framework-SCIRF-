@@ -117,7 +117,7 @@ jobs:
               -o "../dist/scirf-crypto-$os-$arch" ./cmd/scirf-crypto
           done
       - name: Build Python wheel
-        run: uv build --wheel --out-dir dist
+        run: uv build --wheel --out-dir dist && rm -f dist/.gitignore   # uv writes a .gitignore into the out dir
       - name: Bundle research inputs (lock, contracts, experiments)
         run: tar czf dist/scirf-research-inputs.tar.gz integration experiments research/pqc-benchmark
       - name: SBOM
@@ -126,6 +126,7 @@ jobs:
           path: .
           format: spdx-json
           output-file: dist/scirf.spdx.json
+          upload-release-assets: false   # published (and signed) with the other dist/ files
       - name: Checksums
         run: cd dist && sha256sum -- * > SHA256SUMS
       - name: Build provenance attestation
