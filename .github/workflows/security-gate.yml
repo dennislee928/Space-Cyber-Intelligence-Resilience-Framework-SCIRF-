@@ -29,9 +29,11 @@ jobs:
           # Generated research outputs are machine-written metrics, not config; their
           # keys (e.g. `baseline_auth` decision counts, `privateKey` sizes in bytes)
           # trip credential heuristics. Everything else is scanned.
+          # The action word-splits `args` unquoted (scan.sh: extra=(${CG_ARGS})), so
+          # use the single-word --exclude=GLOB form: no literal quotes, no globbing.
           args: >-
-            --exclude 'build/**' --exclude '.venv/**'
-            --exclude 'research/results/**' --exclude 'research/pqc-benchmark/results.json'
+            --exclude=build/** --exclude=.venv/**
+            --exclude=research/results/** --exclude=research/pqc-benchmark/results.json
 
   # Dependency scanning. vuln-sentinel (M7) needs a classic PAT or App token
   # (it enumerates repositories; GITHUB_TOKEN gets 403), supplied as the
