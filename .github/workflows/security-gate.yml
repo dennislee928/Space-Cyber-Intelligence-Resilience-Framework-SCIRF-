@@ -143,7 +143,9 @@ jobs:
       - name: Container images (signed by digest)
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login "$REGISTRY" -u "${{ github.actor }}" --password-stdin
-          repo=$(echo "$REGISTRY/${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          # ghcr.io/<owner>/scirf-<name>: the repository name ends in "-", which is
+          # not a valid image path component.
+          repo=$(echo "$REGISTRY/${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           for img in crypto:crypto hub:.; do
             name=${img%%:*}; ctx=${img#*:}
             docker build -t "$repo/scirf-$name:${GITHUB_REF_NAME}" "$ctx"
