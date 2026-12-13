@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scirf.dev/contracts/experiment.schema.json",
+  "title": "SCIRF Experiment Configuration",
+  "type": "object",
+  "required": ["id", "name", "modules", "scenario", "seeds"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^E[0-9]+$"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "modules": {
+      "type": "object",
+      "description": "Research-module toggles (ablation variables). Baseline auth, RBAC and isolation are always on.",
+      "required": ["geoai", "pqc", "agent_guard", "erh"],
+      "properties": {
+        "geoai": {"type": "boolean"},
+        "pqc": {"type": "boolean"},
+        "agent_guard": {"type": "boolean"},
+        "erh": {"type": "boolean"},
+        "cf_waf": {"type": "boolean", "default": false},
+        "supply_chain": {"type": "boolean", "default": true, "description": "Held constant across groups (CI)."},
+        "static_validation": {"type": "boolean", "default": true, "description": "Held constant across groups (CI)."}
+      },
+      "additionalProperties": false
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "pqc_signer": {"type": "string", "default": "ml-dsa-65"},
+        "link_profile": {"type": "string", "default": "leo-sband"},
+        "crypto_backend": {"enum": ["model", "service"], "default": "model"},
+        "crypto_service_url": {"type": "string"},
+        "geoai_model": {"enum": ["rule", "ml_base", "ml_geo", "ml_geo_uncertainty"], "default": "ml_geo_uncertainty"},
+        "geo_uncertainty_aware": {"type": "boolean", "default": true},
+        "geofence_p_min": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.01},
+        "geoai_target_fpr": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.02},
+        "erh_threshold": {"type": "number", "minimum": 0, "maximum": 100, "default": 70},
+        "erh_backend": {"enum": ["engine", "surrogate"], "default": "engine"},
+        "agent_guard_backend": {"enum": ["afg", "builtin"], "default": "afg"},
+        "replay_window_s": {"type": "number", "minimum": 1, "default": 120}
+      },
+      "additionalProperties": false
+    },
+    "scenario": {
+      "type": "object",
+      "required": ["generator"],
+      "properties": {
+        "generator": {"const": "space-geo-v1"},
+        "duration_h": {"type": "number", "minimum": 1, "default": 48},
+        "attack_rate": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.15},
+        "fault_rate": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.05},
+        "uncertainty_profile": {"type": "string", "default": "integration/adapters/geo-context/uncertainty-profile.json"}
+      },
+      "additionalProperties": false
+    },
+    "seeds": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 1},
+    "metrics": {"type": "array", "items": {"type": "string"}},
+    "module_lock": {"type": "string", "default": "integration/module-lock.yaml"}
+  },
+  "additionalProperties": false
+}

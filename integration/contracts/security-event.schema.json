@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scirf.dev/contracts/security-event.schema.json",
+  "title": "SCIRF Unified Security Event",
+  "description": "OCSF-inspired base (class_uid, severity_id, time, actor, src_endpoint, metadata) with space.* and geo.* extensions. Every SCIRF module adapter emits this shape. `label` separates benign operations, equipment faults and attacks: a fault is never counted as an attack.",
+  "type": "object",
+  "required": ["event_id", "time", "class_uid", "severity_id", "module", "activity", "metadata"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "time": {"type": "string", "format": "date-time"},
+    "class_uid": {
+      "type": "integer",
+      "description": "OCSF class: 2004 Detection Finding, 3002 Authentication, 6003 API Activity, 4001 Network Activity, 2002 Vulnerability Finding, 5001 Device Inventory/Config, 1007 Process Activity",
+      "enum": [1007, 2002, 2004, 3002, 4001, 5001, 6003]
+    },
+    "severity_id": {"type": "integer", "minimum": 0, "maximum": 6, "description": "OCSF: 0 unknown, 1 informational, 2 low, 3 medium, 4 high, 5 critical, 6 fatal"},
+    "module": {"type": "string", "description": "Registry id of the emitting module (C1, C2, M1–M8) or 'scirf'."},
+    "activity": {"type": "string"},
+    "message": {"type": "string"},
+    "status": {"enum": ["success", "failure", "unknown"]},
+    "disposition": {"enum": ["allowed", "blocked", "escalated", "detected", "logged"]},
+    "actor": {
+      "type": "object",
+      "properties": {
+        "type": {"enum": ["human", "ai_agent", "service", "unknown"]},
+        "role": {"type": "string"},
+        "name": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "src_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": {"type": "string"},
+        "hostname": {"type": "string"},
+        "location": {"$ref": "#/$defs/point"}
+      },
+      "additionalProperties": false
+    },
+    "space": {
+      "type": "object",
+      "properties": {
+        "satellite_id": {"type": "string"},
+        "ground_station_id": {"type": "string"},
+        "command": {"type": "string"},
+        "pass_id": {"type": ["string", "null"]},
+        "mission_phase": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "geo": {
+      "type": "object",
+      "properties": {
+        "reported": {"$ref": "#/$defs/point"},
+        "uncertainty_m": {"type": "number", "minimum": 0},
+        "source": {"type": "string"},
+        "geofence_result": {"enum": ["inside", "outside", "uncertain"]},
+        "p_inside": {"type": "number", "minimum": 0, "maximum": 1},
+        "elevation_deg": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "rule_id": {"type": "string"},
+        "title": {"type": "string"},
+        "cve": {"type": "string"},
+        "risk_score": {"type": "number", "minimum": 0, "maximum": 100}
+      },
+      "additionalProperties": false
+    },
+    "scenario_id": {"type": ["string", "null"]},
+    "label": {"enum": ["benign", "fault", "attack", "unlabelled"]},
+    "metadata": {
+      "type": "object",
+      "required": ["product", "version"],
+      "properties": {
+        "product": {"type": "string"},
+        "version": {"type": "string"},
+        "original": {"description": "Native record, verbatim, for audit."}
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180}
+      },
+      "additionalProperties": false
+    }
+  }
+}

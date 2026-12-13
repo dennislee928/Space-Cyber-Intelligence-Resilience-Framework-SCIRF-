@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scirf.dev/contracts/risk-decision.schema.json",
+  "title": "SCIRF Risk Decision",
+  "description": "Output of the runtime decision pipeline for one TT&C command. Mandatory policy stages may deny; advisory (AI) stages may only escalate to a human. AI never holds control authority.",
+  "type": "object",
+  "required": ["event_id", "decision", "signals", "experiment", "latency_us"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "decision": {"enum": ["allow", "deny", "require_human"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "decided_by": {"type": ["string", "null"], "description": "First stage that denied, else first that escalated, else null."},
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "kind", "verdict"],
+        "properties": {
+          "stage": {"enum": ["baseline_auth", "rbac", "crypto_proof", "geo_plausibility", "geoai_anomaly", "erh_risk", "agent_policy", "external_intel"]},
+          "kind": {"enum": ["mandatory", "advisory"]},
+          "module": {"type": "string"},
+          "verdict": {"enum": ["pass", "deny", "escalate", "skipped"]},
+          "score": {"type": ["number", "null"]},
+          "reason": {"type": "string"},
+          "latency_us": {"type": "number", "minimum": 0}
+        },
+        "additionalProperties": false
+      }
+    },
+    "experiment": {"type": "string"},
+    "latency_us": {"type": "number", "minimum": 0},
+    "overhead_bytes": {"type": "integer", "minimum": 0},
+    "link_ms": {"type": "number", "minimum": 0}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+# Word limits for the MOE 留學獎學金 research proposal.
+# Source: 115 年度 guidelines — RE-CHECK when the 116 年度 簡章 is published.
+#
+# unit:
+#   zh        each CJK character = 1 字, each Latin word / number = 1 字
+#   en_words  whitespace-separated English words
+# Sections reference a group via `limit_group` in their front-matter.
+# Group `none` is not counted (title, references).
+
+groups:
+  abstract_zh:
+    label: 中文摘要
+    limit: 1000
+    unit: zh
+  abstract_en:
+    label: English Abstract
+    limit: 1000
+    unit: en_words
+  body:
+    label: 正文六項合計（緣起、目的、方法、期程、重要性、相關文獻）
+    limit: 5000
+    unit: zh
+  outcomes:
+    label: 預期完成之工作及具體成果
+    limit: 1000
+    unit: zh

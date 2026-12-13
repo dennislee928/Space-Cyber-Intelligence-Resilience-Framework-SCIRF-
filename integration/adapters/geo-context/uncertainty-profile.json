@@ -1,0 +1,28 @@
+{
+  "origin": "dennislee928/geo-context-live@10033e2fe71352315a3afa9c960eb1a6638c5853:research/output/geolocation_error.live.json",
+  "exported_at": "2026-12-05T08:19:27+00:00",
+  "synthetic": false,
+  "sources": {
+    "gnss": {
+      "mean_error_m": 8.0,
+      "claimed_r95_m": 30.0,
+      "tail_p": 0.01,
+      "tail_scale": 10.0,
+      "provenance": "assumption: consumer GNSS, open sky (typical published accuracy)"
+    },
+    "ip:ipapi": {
+      "mean_error_m": 1500.0,
+      "claimed_r95_m": 4500.0,
+      "tail_p": 0.05,
+      "tail_scale": 20.0,
+      "provenance": "geo-context-live@10033e2fe713 research/output/geolocation_error.live.json: mean_m=1500.0, n=50; claimed radius = 3.0\u00d7mean; tail assumed"
+    },
+    "ip:maxmind-geolite2": {
+      "mean_error_m": 1100.0,
+      "claimed_r95_m": 5000.0,
+      "tail_p": 0.05,
+      "tail_scale": 20.0,
+      "provenance": "geo-context-live@10033e2fe713 research/output/geolocation_error.live.json: mean_m=1100.0, n=45; claimed radius measured; tail assumed"
+    }
+  }
+}

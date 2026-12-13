@@ -1,0 +1,14 @@
+title: 116 年度教育部留學獎學金研究計畫
+lang: en-US   # drives citeproc locale (references are English); CJK handled by xeCJK fonts
+documentclass: article
+papersize: a4
+fontsize: 12pt
+geometry: margin=2.5cm
+linestretch: 1.4
+mainfont: Noto Serif
+CJKmainfont: Noto Serif CJK TC
+CJKsansfont: Noto Sans CJK TC
+colorlinks: true
+numbersections: false
+link-citations: true
+bibliography: 01-research-proposal/11-references.bib
