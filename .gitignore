@@ -6,3 +6,7 @@ build/
 
 .DS_Store
 __pycache__/
+
+# Per-event decision logs are deterministic and large (~56 MB per full ablation);
+# regenerate with `make ablate`. metrics.json + run.json are committed.
+research/results/*/seed-*/decisions.jsonl

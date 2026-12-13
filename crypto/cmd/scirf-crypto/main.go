@@ -123,9 +123,15 @@ func cmdBench(args []string) error {
 		}
 		results = append(results, r)
 	}
+	// Unauthenticated command uplink, the reference for signature overhead.
+	var commandOnly []linksim.Summary
+	for _, l := range cfg.Links {
+		commandOnly = append(commandOnly, l.Run([]int{*cmdBytes}, *trials, *seed))
+	}
 	return writeJSON(os.Stdout, map[string]any{
-		"schema":    "scirf.pqc-benchmark/v1",
-		"timestamp": time.Now().UTC().Format(time.RFC3339),
+		"schema":           "scirf.pqc-benchmark/v1",
+		"commandOnlyLinks": commandOnly,
+		"timestamp":        time.Now().UTC().Format(time.RFC3339),
 		"env": map[string]any{
 			"go": runtime.Version(), "goos": runtime.GOOS, "goarch": runtime.GOARCH, "cpus": runtime.NumCPU(),
 		},

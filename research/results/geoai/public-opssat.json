@@ -1,0 +1,463 @@
+{
+  "dataset": "opssat",
+  "source": {
+    "name": "OPSSAT-AD",
+    "doi": "10.5281/zenodo.15108715",
+    "license": "CC BY 4.0",
+    "file": "dataset.csv",
+    "md5": "5246fdc5e4630a4cecbf7fb6bc8b795e",
+    "url": "https://zenodo.org/records/15108715/files/dataset.csv"
+  },
+  "runs": [
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.5980235330772393,
+          "precision": 0.7142857142857143,
+          "recall": 0.08849557522123894,
+          "f1": 0.15748031496062992,
+          "fpr": 0.009615384615384616,
+          "auprc": 0.4378492978178697
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.6120772158250669,
+          "precision": 0.7142857142857143,
+          "recall": 0.04424778761061947,
+          "f1": 0.08333333333333334,
+          "fpr": 0.004807692307692308,
+          "auprc": 0.4361585158354001
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.5968289841762874,
+          "precision": 0.625,
+          "recall": 0.08849557522123894,
+          "f1": 0.15503875968992248,
+          "fpr": 0.014423076923076924,
+          "auprc": 0.4384922201872057
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.6085482563219952,
+          "precision": 0.7,
+          "recall": 0.061946902654867256,
+          "f1": 0.11382113821138212,
+          "fpr": 0.007211538461538462,
+          "auprc": 0.440150148293907
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.5951332503549893,
+          "precision": 0.5,
+          "recall": 0.07079646017699115,
+          "f1": 0.12403100775193798,
+          "fpr": 0.019230769230769232,
+          "auprc": 0.41676330288773206
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.5997128274365793,
+          "precision": 0.6666666666666666,
+          "recall": 0.07079646017699115,
+          "f1": 0.128,
+          "fpr": 0.009615384615384616,
+          "auprc": 0.4365990314550137
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.6039791248276208,
+          "precision": 0.5833333333333334,
+          "recall": 0.061946902654867256,
+          "f1": 0.112,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.4347465940124955
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.5887930417612212,
+          "precision": 0.6428571428571429,
+          "recall": 0.07964601769911504,
+          "f1": 0.14173228346456693,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.43420963335277074
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.6015802572346012,
+          "precision": 0.7142857142857143,
+          "recall": 0.08849557522123894,
+          "f1": 0.15748031496062992,
+          "fpr": 0.009615384615384616,
+          "auprc": 0.44855518473091305
+        }
+      }
+    },
+    {
+      "dataset": "opssat",
+      "file_sha256": "b524177da6f516d5c9f63c7acbc385341f0ad42046ef20c1bed2d25e51b98f02",
+      "n_train": 1195,
+      "n_val": 399,
+      "n_test": 529,
+      "features": [
+        "duration",
+        "len",
+        "mean",
+        "var",
+        "std",
+        "kurtosis",
+        "skew",
+        "n_peaks",
+        "smooth10_n_peaks",
+        "smooth20_n_peaks",
+        "diff_peaks",
+        "diff2_peaks",
+        "diff_var",
+        "diff2_var",
+        "gaps_squared",
+        "len_weighted",
+        "var_div_duration",
+        "var_div_len"
+      ],
+      "models": {
+        "ml_base": {
+          "threshold": 0.9364800326973814,
+          "precision": 0.9514563106796117,
+          "recall": 0.8672566371681416,
+          "f1": 0.9074074074074074,
+          "fpr": 0.01201923076923077,
+          "auprc": 0.9736990870189968
+        },
+        "iforest_base": {
+          "threshold": 0.5939490297405877,
+          "precision": 0.5882352941176471,
+          "recall": 0.08849557522123894,
+          "f1": 0.15384615384615383,
+          "fpr": 0.016826923076923076,
+          "auprc": 0.431459021005646
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "suite": {
+    "attack_types": [
+      "agent_misuse",
+      "forged_command",
+      "out_of_window",
+      "replay",
+      "spoofed_location",
+      "telemetry_tamper"
+    ],
+    "per_type": 10,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "coverage": 1.0,
+  "reproducibility_rate": 1.0,
+  "per_seed": {
+    "0": {
+      "cases": 60,
+      "types_covered": [
+        "agent_misuse",
+        "forged_command",
+        "out_of_window",
+        "replay",
+        "spoofed_location",
+        "telemetry_tamper"
+      ],
+      "reproducible": 1.0,
+      "detected": 1.0
+    },
+    "1": {
+      "cases": 59,
+      "types_covered": [
+        "agent_misuse",
+        "forged_command",
+        "out_of_window",
+        "replay",
+        "spoofed_location",
+        "telemetry_tamper"
+      ],
+      "reproducible": 1.0,
+      "detected": 1.0
+    },
+    "2": {
+      "cases": 58,
+      "types_covered": [
+        "agent_misuse",
+        "forged_command",
+        "out_of_window",
+        "replay",
+        "spoofed_location",
+        "telemetry_tamper"
+      ],
+      "reproducible": 1.0,
+      "detected": 1.0
+    }
+  },
+  "mutual_mcp": {
+    "registered": false
+  },
+  "ok": true
+}

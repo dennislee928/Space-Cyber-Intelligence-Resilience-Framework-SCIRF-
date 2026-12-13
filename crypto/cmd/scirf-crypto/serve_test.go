@@ -9,24 +9,24 @@ import (
 	"testing"
 )
 
-func post(t *testing.T, srv *httptest.Server, path string, body any, out any) int {
+// post drives the handler in-process (no network client): the request never
+// leaves the test, and the path is a fixed route.
+func post(t *testing.T, h http.Handler, path string, body any, out any) int {
 	t.Helper()
 	b, _ := json.Marshal(body)
-	resp, err := http.Post(srv.URL+path, "application/json", bytes.NewReader(b))
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer resp.Body.Close()
+	req := httptest.NewRequest(http.MethodPost, path, bytes.NewReader(b))
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
 	if out != nil {
-		_ = json.NewDecoder(resp.Body).Decode(out)
+		_ = json.NewDecoder(rec.Body).Decode(out)
 	}
-	return resp.StatusCode
+	return rec.Code
 }
 
 func TestSignVerifyOverHTTP(t *testing.T) {
 	ks, _ := loadKeyStore(filepath.Join(t.TempDir(), "keys.json"))
-	srv := httptest.NewServer(newMux(ks))
-	defer srv.Close()
+	srv := newMux(ks)
 
 	msg := []byte(`{"command":"ORBIT_ADJUST"}`)
 	var s signResp
@@ -52,8 +52,7 @@ func TestSignVerifyOverHTTP(t *testing.T) {
 
 func TestKEMOverHTTP(t *testing.T) {
 	ks, _ := loadKeyStore("")
-	srv := httptest.NewServer(newMux(ks))
-	defer srv.Close()
+	srv := newMux(ks)
 	var e encapResp
 	post(t, srv, "/v1/kem/encapsulate", encapReq{Algorithm: "hpke-mlkem768-x25519"}, &e)
 	var d decapResp
@@ -65,8 +64,7 @@ func TestKEMOverHTTP(t *testing.T) {
 
 func TestRejectsUnknownFieldsAndAlgorithms(t *testing.T) {
 	ks, _ := loadKeyStore("")
-	srv := httptest.NewServer(newMux(ks))
-	defer srv.Close()
+	srv := newMux(ks)
 	if code := post(t, srv, "/v1/sign", map[string]any{"algorithm": "ed25519", "message": "", "x": 1}, nil); code != 400 {
 		t.Fatalf("unknown field: status %d", code)
 	}

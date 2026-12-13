@@ -25,6 +25,16 @@ datasets = ["pandas>=2.2", "pyarrow>=17"]
 [project.scripts]
 scirf = "scirf.cli:main"
 
+[project.entry-points."scirf.adapters"]
+space_soc = "scirf.adapters.space_soc:PLUGIN"
+geo_context = "scirf.adapters.geo_context:PLUGIN"
+pqc = "scirf.adapters.pqc:PLUGIN"
+agentforge = "scirf.adapters.agentforge:PLUGIN"
+mutual_mcp = "scirf.adapters.mutual_mcp:PLUGIN"
+erh = "scirf.adapters.erh:PLUGIN"
+cf_waf = "scirf.adapters.cf_waf:PLUGIN"
+supply_chain = "scirf.adapters.supply_chain:PLUGIN"
+
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
 
@@ -43,7 +53,7 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [tool.ruff]
-line-length = 110
+line-length = 125
 src = ["src", "tests"]
 
 [tool.ruff.lint]

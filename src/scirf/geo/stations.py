@@ -30,7 +30,7 @@ STATIONS: tuple[GroundStation, ...] = (
 # Sun-synchronous-like LEO constellation (synthetic elements).
 SATELLITES: tuple[OrbitElements, ...] = (
     OrbitElements("SAT-1", 520.0, 97.5, 10.0, 0.0),
-    OrbitElements("SAT-2", 540.0, 97.6, 70.0, 120.0),
+    OrbitElements("SAT-2", 540.0, 97.6, 150.0, 120.0),
     OrbitElements("SAT-3", 560.0, 53.0, 200.0, 240.0),
 )
 

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crypto:
+    runs-on: ubuntu-24.04
+    defaults: {run: {working-directory: crypto}}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with: {go-version-file: crypto/go.mod}
+      - run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: go test -race ./...
+
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with: {go-version-file: crypto/go.mod}
+      - name: Install AgentForge Guard (pinned in module-registry.yaml)
+        run: npm install -g agentforge-guard@1.0.0-rc.6
+      - run: uv sync --frozen --extra erh
+      - run: uv run ruff check src tests
+      - run: uv run scirf validate
+      - run: uv run scirf lock --verify
+      - run: uv run pytest
+      - name: Smoke ablation (2 seeds, all groups)
+        run: uv run scirf ablate --seeds 0..1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ablation-smoke
+          path: research/results/report.*

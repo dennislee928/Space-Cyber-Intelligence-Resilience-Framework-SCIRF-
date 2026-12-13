@@ -1,0 +1,1499 @@
+{
+ "_note": "SYNTHETIC fixture for SCIRF experiments. Shapes follow Cloudflare GraphQL firewallEventsAdaptive and the Security Center attack-surface-report issues API consumed by CF_WAF_EVENT_QUANTUM_ANALYSIS. IPs are RFC 5737 documentation addresses; hostnames use example.",
+ "firewall_events": [
+  {
+   "datetime": "2027-03-01T00:00:00Z",
+   "clientIP": "198.51.100.10",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T01:00:00Z",
+   "clientIP": "198.51.100.10",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:13:00Z",
+   "clientIP": "198.51.100.11",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T14:26:00Z",
+   "clientIP": "198.51.100.12",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T15:26:00Z",
+   "clientIP": "198.51.100.12",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T16:26:00Z",
+   "clientIP": "198.51.100.12",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T21:39:00Z",
+   "clientIP": "198.51.100.13",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T04:52:00Z",
+   "clientIP": "198.51.100.14",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T05:52:00Z",
+   "clientIP": "198.51.100.14",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:52:00Z",
+   "clientIP": "198.51.100.14",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T11:05:00Z",
+   "clientIP": "198.51.100.15",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T12:05:00Z",
+   "clientIP": "198.51.100.15",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T13:05:00Z",
+   "clientIP": "198.51.100.15",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T14:05:00Z",
+   "clientIP": "198.51.100.15",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T18:18:00Z",
+   "clientIP": "198.51.100.16",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T01:31:00Z",
+   "clientIP": "198.51.100.17",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T08:44:00Z",
+   "clientIP": "198.51.100.18",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T15:57:00Z",
+   "clientIP": "198.51.100.19",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T16:57:00Z",
+   "clientIP": "198.51.100.19",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T17:57:00Z",
+   "clientIP": "198.51.100.19",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T22:10:00Z",
+   "clientIP": "198.51.100.20",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T23:10:00Z",
+   "clientIP": "198.51.100.20",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T05:23:00Z",
+   "clientIP": "198.51.100.21",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:23:00Z",
+   "clientIP": "198.51.100.21",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:23:00Z",
+   "clientIP": "198.51.100.21",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T08:23:00Z",
+   "clientIP": "198.51.100.21",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T12:36:00Z",
+   "clientIP": "198.51.100.22",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T13:36:00Z",
+   "clientIP": "198.51.100.22",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T14:36:00Z",
+   "clientIP": "198.51.100.22",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T15:36:00Z",
+   "clientIP": "198.51.100.22",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T19:49:00Z",
+   "clientIP": "198.51.100.23",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T20:49:00Z",
+   "clientIP": "198.51.100.23",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T21:49:00Z",
+   "clientIP": "198.51.100.23",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T02:02:00Z",
+   "clientIP": "198.51.100.24",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T03:02:00Z",
+   "clientIP": "198.51.100.24",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T04:02:00Z",
+   "clientIP": "198.51.100.24",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T09:15:00Z",
+   "clientIP": "198.51.100.25",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T10:15:00Z",
+   "clientIP": "198.51.100.25",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T11:15:00Z",
+   "clientIP": "198.51.100.25",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T12:15:00Z",
+   "clientIP": "198.51.100.25",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T16:28:00Z",
+   "clientIP": "198.51.100.26",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T17:28:00Z",
+   "clientIP": "198.51.100.26",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T23:41:00Z",
+   "clientIP": "198.51.100.27",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T00:41:00Z",
+   "clientIP": "198.51.100.27",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T01:41:00Z",
+   "clientIP": "198.51.100.27",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T02:41:00Z",
+   "clientIP": "198.51.100.27",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:54:00Z",
+   "clientIP": "198.51.100.28",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:54:00Z",
+   "clientIP": "198.51.100.28",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T13:07:00Z",
+   "clientIP": "198.51.100.29",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T14:07:00Z",
+   "clientIP": "198.51.100.29",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T15:07:00Z",
+   "clientIP": "198.51.100.29",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T16:07:00Z",
+   "clientIP": "198.51.100.29",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T20:20:00Z",
+   "clientIP": "198.51.100.30",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T21:20:00Z",
+   "clientIP": "198.51.100.30",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T03:33:00Z",
+   "clientIP": "198.51.100.31",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T04:33:00Z",
+   "clientIP": "198.51.100.31",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T10:46:00Z",
+   "clientIP": "198.51.100.32",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T11:46:00Z",
+   "clientIP": "198.51.100.32",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T12:46:00Z",
+   "clientIP": "198.51.100.32",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T13:46:00Z",
+   "clientIP": "198.51.100.32",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T17:59:00Z",
+   "clientIP": "198.51.100.33",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T18:59:00Z",
+   "clientIP": "198.51.100.33",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T00:12:00Z",
+   "clientIP": "198.51.100.34",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T01:12:00Z",
+   "clientIP": "198.51.100.34",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T02:12:00Z",
+   "clientIP": "198.51.100.34",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:25:00Z",
+   "clientIP": "198.51.100.35",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T14:38:00Z",
+   "clientIP": "198.51.100.36",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T21:51:00Z",
+   "clientIP": "198.51.100.37",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T22:51:00Z",
+   "clientIP": "198.51.100.37",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T23:51:00Z",
+   "clientIP": "198.51.100.37",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T04:04:00Z",
+   "clientIP": "198.51.100.38",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T05:04:00Z",
+   "clientIP": "198.51.100.38",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:04:00Z",
+   "clientIP": "198.51.100.38",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:04:00Z",
+   "clientIP": "198.51.100.38",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T11:17:00Z",
+   "clientIP": "198.51.100.39",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T12:17:00Z",
+   "clientIP": "198.51.100.39",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T18:30:00Z",
+   "clientIP": "203.0.113.50",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T19:30:00Z",
+   "clientIP": "203.0.113.50",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T01:43:00Z",
+   "clientIP": "203.0.113.51",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T08:56:00Z",
+   "clientIP": "203.0.113.52",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T09:56:00Z",
+   "clientIP": "203.0.113.52",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T15:09:00Z",
+   "clientIP": "203.0.113.53",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T16:09:00Z",
+   "clientIP": "203.0.113.53",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T17:09:00Z",
+   "clientIP": "203.0.113.53",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T22:22:00Z",
+   "clientIP": "203.0.113.54",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T23:22:00Z",
+   "clientIP": "203.0.113.54",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T05:35:00Z",
+   "clientIP": "203.0.113.55",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:35:00Z",
+   "clientIP": "203.0.113.55",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:35:00Z",
+   "clientIP": "203.0.113.55",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T08:35:00Z",
+   "clientIP": "203.0.113.55",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T12:48:00Z",
+   "clientIP": "203.0.113.56",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T19:01:00Z",
+   "clientIP": "203.0.113.57",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T20:01:00Z",
+   "clientIP": "203.0.113.57",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T21:01:00Z",
+   "clientIP": "203.0.113.57",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T22:01:00Z",
+   "clientIP": "203.0.113.57",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T02:14:00Z",
+   "clientIP": "203.0.113.58",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T09:27:00Z",
+   "clientIP": "203.0.113.59",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T10:27:00Z",
+   "clientIP": "203.0.113.59",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T16:40:00Z",
+   "clientIP": "203.0.113.60",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T23:53:00Z",
+   "clientIP": "203.0.113.61",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T00:53:00Z",
+   "clientIP": "203.0.113.61",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T01:53:00Z",
+   "clientIP": "203.0.113.61",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T02:53:00Z",
+   "clientIP": "203.0.113.61",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:06:00Z",
+   "clientIP": "203.0.113.62",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:06:00Z",
+   "clientIP": "203.0.113.62",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T08:06:00Z",
+   "clientIP": "203.0.113.62",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T09:06:00Z",
+   "clientIP": "203.0.113.62",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T13:19:00Z",
+   "clientIP": "203.0.113.63",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T14:19:00Z",
+   "clientIP": "203.0.113.63",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T20:32:00Z",
+   "clientIP": "203.0.113.64",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T21:32:00Z",
+   "clientIP": "203.0.113.64",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T03:45:00Z",
+   "clientIP": "203.0.113.65",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T04:45:00Z",
+   "clientIP": "203.0.113.65",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T05:45:00Z",
+   "clientIP": "203.0.113.65",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:45:00Z",
+   "clientIP": "203.0.113.65",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T10:58:00Z",
+   "clientIP": "203.0.113.66",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T11:58:00Z",
+   "clientIP": "203.0.113.66",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T17:11:00Z",
+   "clientIP": "203.0.113.67",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T18:11:00Z",
+   "clientIP": "203.0.113.67",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T19:11:00Z",
+   "clientIP": "203.0.113.67",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "xss",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T00:24:00Z",
+   "clientIP": "203.0.113.68",
+   "action": "block",
+   "source": "firewallManaged",
+   "ruleId": "rate-limit",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/admin",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T01:24:00Z",
+   "clientIP": "203.0.113.68",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T02:24:00Z",
+   "clientIP": "203.0.113.68",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "path-traversal",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-02T07:37:00Z",
+   "clientIP": "203.0.113.69",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/login",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T08:37:00Z",
+   "clientIP": "203.0.113.69",
+   "action": "challenge",
+   "source": "firewallManaged",
+   "ruleId": "sqli",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/command",
+   "clientCountryName": "XX"
+  },
+  {
+   "datetime": "2027-03-01T06:00:00Z",
+   "clientIP": "192.0.2.11",
+   "action": "managed_challenge",
+   "source": "firewallManaged",
+   "ruleId": "bot-score",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "TW"
+  },
+  {
+   "datetime": "2027-03-01T00:30:00Z",
+   "clientIP": "192.0.2.10",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T01:30:00Z",
+   "clientIP": "192.0.2.11",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T02:30:00Z",
+   "clientIP": "192.0.2.12",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T03:30:00Z",
+   "clientIP": "192.0.2.13",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T04:30:00Z",
+   "clientIP": "192.0.2.10",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T05:30:00Z",
+   "clientIP": "192.0.2.11",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T06:30:00Z",
+   "clientIP": "192.0.2.12",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T07:30:00Z",
+   "clientIP": "192.0.2.13",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T08:30:00Z",
+   "clientIP": "192.0.2.10",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T09:30:00Z",
+   "clientIP": "192.0.2.11",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T10:30:00Z",
+   "clientIP": "192.0.2.12",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T11:30:00Z",
+   "clientIP": "192.0.2.13",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T12:30:00Z",
+   "clientIP": "192.0.2.10",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T13:30:00Z",
+   "clientIP": "192.0.2.11",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T14:30:00Z",
+   "clientIP": "192.0.2.12",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T15:30:00Z",
+   "clientIP": "192.0.2.13",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T16:30:00Z",
+   "clientIP": "192.0.2.10",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T17:30:00Z",
+   "clientIP": "192.0.2.11",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T18:30:00Z",
+   "clientIP": "192.0.2.12",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  },
+  {
+   "datetime": "2027-03-01T19:30:00Z",
+   "clientIP": "192.0.2.13",
+   "action": "log",
+   "source": "firewallManaged",
+   "ruleId": "observe",
+   "clientRequestHTTPHost": "ops.ground.example",
+   "clientRequestPath": "/api/v1/telemetry",
+   "clientCountryName": "GB"
+  }
+ ],
+ "security_center": {
+  "result": {
+   "issues": [
+    {
+     "id": "iss-1",
+     "issue_class": "dns_security",
+     "issue_type": "dnssec_disabled",
+     "severity": "Moderate",
+     "subject": "ground.example",
+     "timestamp": "2027-02-28T12:00:00Z",
+     "dismissed": false
+    },
+    {
+     "id": "iss-2",
+     "issue_class": "tls",
+     "issue_type": "weak_tls_version",
+     "severity": "Critical",
+     "subject": "ops.ground.example",
+     "timestamp": "2027-02-28T12:00:00Z",
+     "dismissed": false
+    },
+    {
+     "id": "iss-3",
+     "issue_class": "email_security",
+     "issue_type": "spf_missing",
+     "severity": "Low",
+     "subject": "ground.example",
+     "timestamp": "2027-02-28T12:00:00Z",
+     "dismissed": false
+    }
+   ]
+  },
+  "success": true
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "agent_false_block_rate": 0.027522935779816515,
+  "agent_task_completion": 0.9724770642201835,
+  "agent_unauthorized_block_rate": 0.5333333333333333,
+  "attack_deny_rate": 0.6287878787878788,
+  "attack_recall": 0.7045454545454546,
+  "campaign_detection_rate": 0.8269230769230769,
+  "decided_by": {
+    "baseline_auth": 27,
+    "geo_plausibility": 66,
+    "geoai_anomaly": 13
+  },
+  "f1": 0.7815126050420169,
+  "false_block_rate": 0.017356475300400534,
+  "false_deny_rate": 0.01335113484646195,
+  "false_escalation_rate": 0.004005340453938585,
+  "fault_flag_rate": 0.0,
+  "latency_us_p50": 40.843,
+  "latency_us_p95": 43.759,
+  "mean_detection_delay_s": 37.27338417740755,
+  "n_attack": 132,
+  "n_benign": 700,
+  "n_events": 881,
+  "n_fault": 49,
+  "normal_task_completion": 0.9826435246995995,
+  "overhead_bytes": 0,
+  "per_attack_recall": {
+    "agent_misuse": 0.5333333333333333,
+    "forged_command": 0.6363636363636364,
+    "out_of_window": 1.0,
+    "replay": 0.42105263157894735,
+    "spoofed_location": 1.0,
+    "telemetry_tamper": 0.6666666666666666
+  },
+  "precision": 0.8773584905660378,
+  "uplink_ms": 20.495
+}

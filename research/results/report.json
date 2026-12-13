@@ -1,0 +1,1120 @@
+{
+  "experiments": {
+    "E0": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 0.09522485335158368,
+        "ci_low": 0.07341423182447873,
+        "ci_high": 0.12515132837869317
+      },
+      "precision": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "mean": 0.17137563291105903,
+        "ci_low": 0.13600485323102154,
+        "ci_high": 0.21610008546891143
+      },
+      "false_block_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "fault_flag_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "normal_task_completion": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "agent_false_block_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "campaign_detection_rate": {
+        "mean": 0.14571511150090508,
+        "ci_low": 0.12146783876500858,
+        "ci_high": 0.1753991474119665
+      },
+      "latency_us_p95": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "uplink_ms": {
+        "mean": 20.495,
+        "ci_low": 20.495,
+        "ci_high": 20.495
+      },
+      "overhead_bytes": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "per_attack_recall": {
+        "agent_misuse": 0.0,
+        "forged_command": 0.49026825156940246,
+        "out_of_window": 0.0,
+        "replay": 0.0,
+        "spoofed_location": 0.0,
+        "telemetry_tamper": 0.0
+      }
+    },
+    "E1": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 0.6935583980057772,
+        "ci_low": 0.6678665491694423,
+        "ci_high": 0.7195193950706711,
+        "delta_vs_baseline": {
+          "mean": 0.5983335446541934,
+          "ci_low": 0.5651637513562474,
+          "ci_high": 0.6295585521970068
+        }
+      },
+      "precision": {
+        "mean": 0.79938611393672,
+        "ci_low": 0.7568290431734593,
+        "ci_high": 0.8371267994100223,
+        "delta_vs_baseline": {
+          "mean": -0.20061388606328,
+          "ci_low": -0.24250374061624036,
+          "ci_high": -0.1627381450700594
+        }
+      },
+      "f1": {
+        "mean": 0.7413706378825056,
+        "ci_low": 0.7147919801016075,
+        "ci_high": 0.7660893920092783,
+        "delta_vs_baseline": {
+          "mean": 0.5699950049714464,
+          "ci_low": 0.5261425336768459,
+          "ci_high": 0.6073977616855873
+        }
+      },
+      "false_block_rate": {
+        "mean": 0.03151974041640372,
+        "ci_low": 0.024296242464656857,
+        "ci_high": 0.03988632843257191,
+        "delta_vs_baseline": {
+          "mean": 0.03151974041640372,
+          "ci_low": 0.024260457504652656,
+          "ci_high": 0.039956343805656463
+        }
+      },
+      "fault_flag_rate": {
+        "mean": 0.02861020097390255,
+        "ci_low": 0.01721487861731764,
+        "ci_high": 0.04018885307264074,
+        "delta_vs_baseline": {
+          "mean": 0.02861020097390255,
+          "ci_low": 0.01745002862990668,
+          "ci_high": 0.0401236992224259
+        }
+      },
+      "normal_task_completion": {
+        "mean": 0.9684802595835962,
+        "ci_low": 0.9602124601470969,
+        "ci_high": 0.9757023054586234,
+        "delta_vs_baseline": {
+          "mean": -0.03151974041640374,
+          "ci_low": -0.03961768763086541,
+          "ci_high": -0.024189435019076513
+        }
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 0.3595173526045737,
+        "ci_low": 0.2633748377720994,
+        "ci_high": 0.43352241408580144,
+        "delta_vs_baseline": {
+          "mean": 0.3595173526045737,
+          "ci_low": 0.2638345541769477,
+          "ci_high": 0.43516032141174127
+        }
+      },
+      "agent_false_block_rate": {
+        "mean": 0.03899506907679376,
+        "ci_low": 0.02313986928773199,
+        "ci_high": 0.05805063713058128,
+        "delta_vs_baseline": {
+          "mean": 0.03899506907679376,
+          "ci_low": 0.023104633127865492,
+          "ci_high": 0.05787648336117862
+        }
+      },
+      "campaign_detection_rate": {
+        "mean": 0.8083948540874178,
+        "ci_low": 0.7817063083594993,
+        "ci_high": 0.8326127032009385,
+        "delta_vs_baseline": {
+          "mean": 0.6626797425865127,
+          "ci_low": 0.619708358090711,
+          "ci_high": 0.7016589471510115
+        }
+      },
+      "latency_us_p95": {
+        "mean": 37.775954999999996,
+        "ci_low": 22.745818874999998,
+        "ci_high": 61.0168995,
+        "delta_vs_baseline": {
+          "mean": 37.775954999999996,
+          "ci_low": 22.728987874999998,
+          "ci_high": 61.36199999999999
+        }
+      },
+      "uplink_ms": {
+        "mean": 20.495,
+        "ci_low": 20.495,
+        "ci_high": 20.495,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "overhead_bytes": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "per_attack_recall": {
+        "agent_misuse": 0.3595173526045737,
+        "forged_command": 0.7070397581957684,
+        "out_of_window": 1.0,
+        "replay": 0.2618270939586729,
+        "spoofed_location": 0.9934391534391536,
+        "telemetry_tamper": 0.6940351315351315
+      }
+    },
+    "E2": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 0.498738434766986,
+        "ci_low": 0.464758639887362,
+        "ci_high": 0.5337727669219298,
+        "delta_vs_baseline": {
+          "mean": 0.4035135814154024,
+          "ci_low": 0.3782286475809198,
+          "ci_high": 0.43068184203938026
+        }
+      },
+      "precision": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "f1": {
+        "mean": 0.6637173868530135,
+        "ci_low": 0.6345140762772713,
+        "ci_high": 0.6952406247662394,
+        "delta_vs_baseline": {
+          "mean": 0.4923417539419545,
+          "ci_low": 0.4601006451806322,
+          "ci_high": 0.5228821113388931
+        }
+      },
+      "false_block_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "fault_flag_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "normal_task_completion": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "agent_false_block_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "campaign_detection_rate": {
+        "mean": 0.5017022000074164,
+        "ci_low": 0.469443226295224,
+        "ci_high": 0.5351607686400416,
+        "delta_vs_baseline": {
+          "mean": 0.3559870885065114,
+          "ci_low": 0.3346356573504188,
+          "ci_high": 0.37728029160382104
+        }
+      },
+      "latency_us_p95": {
+        "mean": 193.25,
+        "ci_low": 193.25,
+        "ci_high": 193.25,
+        "delta_vs_baseline": {
+          "mean": 193.25,
+          "ci_low": 193.25,
+          "ci_high": 193.25
+        }
+      },
+      "uplink_ms": {
+        "mean": 128.647,
+        "ci_low": 128.647,
+        "ci_high": 128.647,
+        "delta_vs_baseline": {
+          "mean": 108.152,
+          "ci_low": 108.152,
+          "ci_high": 108.152
+        }
+      },
+      "overhead_bytes": {
+        "mean": 3309.0,
+        "ci_low": 3309.0,
+        "ci_high": 3309.0,
+        "delta_vs_baseline": {
+          "mean": 3309.0,
+          "ci_low": 3309.0,
+          "ci_high": 3309.0
+        }
+      },
+      "per_attack_recall": {
+        "agent_misuse": 0.0,
+        "forged_command": 1.0,
+        "out_of_window": 0.0,
+        "replay": 1.0,
+        "spoofed_location": 0.0,
+        "telemetry_tamper": 1.0
+      }
+    },
+    "E3": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 0.25275013772912824,
+        "ci_low": 0.22313600850856297,
+        "ci_high": 0.28047193111036073,
+        "delta_vs_baseline": {
+          "mean": 0.15752528437754457,
+          "ci_low": 0.12845433386476157,
+          "ci_high": 0.1848588946864439
+        }
+      },
+      "precision": {
+        "mean": 0.9309363146100951,
+        "ci_low": 0.9058281373006982,
+        "ci_high": 0.9520140868616478,
+        "delta_vs_baseline": {
+          "mean": -0.0690636853899049,
+          "ci_low": -0.09401905056783104,
+          "ci_high": -0.048403460278460285
+        }
+      },
+      "f1": {
+        "mean": 0.3952806014236221,
+        "ci_low": 0.3573491222426914,
+        "ci_high": 0.4298774405426387,
+        "delta_vs_baseline": {
+          "mean": 0.22390496851256306,
+          "ci_low": 0.18053892750835068,
+          "ci_high": 0.26283048160568184
+        }
+      },
+      "false_block_rate": {
+        "mean": 0.0033498536133560824,
+        "ci_low": 0.002269643989357372,
+        "ci_high": 0.004556406427855319,
+        "delta_vs_baseline": {
+          "mean": 0.0033498536133560824,
+          "ci_low": 0.002261630395274308,
+          "ci_high": 0.004612574117138301
+        }
+      },
+      "fault_flag_rate": {
+        "mean": 0.06272737452716634,
+        "ci_low": 0.04236542738222129,
+        "ci_high": 0.08634399631779244,
+        "delta_vs_baseline": {
+          "mean": 0.06272737452716634,
+          "ci_low": 0.04206149913771865,
+          "ci_high": 0.08631279543559749
+        }
+      },
+      "normal_task_completion": {
+        "mean": 0.996650146386644,
+        "ci_low": 0.9954433911376208,
+        "ci_high": 0.9977455067686616,
+        "delta_vs_baseline": {
+          "mean": -0.0033498536133560906,
+          "ci_low": -0.004578683863605981,
+          "ci_high": -0.002276845378620941
+        }
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      },
+      "agent_false_block_rate": {
+        "mean": 0.02210693583958046,
+        "ci_low": 0.015407080527906923,
+        "ci_high": 0.02932662396237829,
+        "delta_vs_baseline": {
+          "mean": 0.02210693583958046,
+          "ci_low": 0.015518545263653866,
+          "ci_high": 0.029322826412966484
+        }
+      },
+      "campaign_detection_rate": {
+        "mean": 0.2948528381225385,
+        "ci_low": 0.26244125243154104,
+        "ci_high": 0.3226266851905032,
+        "delta_vs_baseline": {
+          "mean": 0.1491377266216334,
+          "ci_low": 0.12354850103240778,
+          "ci_high": 0.17265219407858143
+        }
+      },
+      "latency_us_p95": {
+        "mean": 0.3137649999999999,
+        "ci_low": 0.27049999999999996,
+        "ci_high": 0.37385499999999977,
+        "delta_vs_baseline": {
+          "mean": 0.3137649999999999,
+          "ci_low": 0.27049999999999996,
+          "ci_high": 0.37201499999999993
+        }
+      },
+      "uplink_ms": {
+        "mean": 20.495,
+        "ci_low": 20.495,
+        "ci_high": 20.495,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "overhead_bytes": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "delta_vs_baseline": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "per_attack_recall": {
+        "agent_misuse": 1.0,
+        "forged_command": 0.49026825156940246,
+        "out_of_window": 0.0,
+        "replay": 0.0,
+        "spoofed_location": 0.0,
+        "telemetry_tamper": 0.0
+      }
+    },
+    "E4": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 0.9009381416010983,
+        "ci_low": 0.886072299448052,
+        "ci_high": 0.9168158031557825,
+        "delta_vs_baseline": {
+          "mean": 0.8057132882495146,
+          "ci_low": 0.7865255246202301,
+          "ci_high": 0.8224775963366561
+        }
+      },
+      "precision": {
+        "mean": 0.8379197220863969,
+        "ci_low": 0.8039608809017649,
+        "ci_high": 0.8680956872646387,
+        "delta_vs_baseline": {
+          "mean": -0.16208027791360305,
+          "ci_low": -0.19659366335089817,
+          "ci_high": -0.13115489360931173
+        }
+      },
+      "f1": {
+        "mean": 0.8672473458860669,
+        "ci_low": 0.8482442447480762,
+        "ci_high": 0.8869496131730995,
+        "delta_vs_baseline": {
+          "mean": 0.6958717129750077,
+          "ci_low": 0.661062034307235,
+          "ci_high": 0.7266392993878517
+        }
+      },
+      "false_block_rate": {
+        "mean": 0.03151974041640372,
+        "ci_low": 0.024185683613184503,
+        "ci_high": 0.03989006766526662,
+        "delta_vs_baseline": {
+          "mean": 0.03151974041640372,
+          "ci_low": 0.024184799785719923,
+          "ci_high": 0.03962322707694213
+        }
+      },
+      "fault_flag_rate": {
+        "mean": 0.02861020097390255,
+        "ci_low": 0.017319860187238238,
+        "ci_high": 0.040138580174806864,
+        "delta_vs_baseline": {
+          "mean": 0.02861020097390255,
+          "ci_low": 0.017491289198606274,
+          "ci_high": 0.04009743805134766
+        }
+      },
+      "normal_task_completion": {
+        "mean": 0.9684802595835962,
+        "ci_low": 0.960116812933086,
+        "ci_high": 0.9757205261376198,
+        "delta_vs_baseline": {
+          "mean": -0.03151974041640374,
+          "ci_low": -0.03995119218602138,
+          "ci_high": -0.02415757599636986
+        }
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 0.3595173526045737,
+        "ci_low": 0.2657696290637467,
+        "ci_high": 0.4332258720206996,
+        "delta_vs_baseline": {
+          "mean": 0.3595173526045737,
+          "ci_low": 0.26537408378189314,
+          "ci_high": 0.4343913021844056
+        }
+      },
+      "agent_false_block_rate": {
+        "mean": 0.03899506907679376,
+        "ci_low": 0.023265671998708017,
+        "ci_high": 0.058016378992786,
+        "delta_vs_baseline": {
+          "mean": 0.03899506907679376,
+          "ci_low": 0.02332555042862845,
+          "ci_high": 0.057783953202881634
+        }
+      },
+      "campaign_detection_rate": {
+        "mean": 0.9354247362782324,
+        "ci_low": 0.9160035574375476,
+        "ci_high": 0.95380940368568,
+        "delta_vs_baseline": {
+          "mean": 0.7897096247773272,
+          "ci_low": 0.7633833739512429,
+          "ci_high": 0.8153033247325701
+        }
+      },
+      "latency_us_p95": {
+        "mean": 231.03243999999995,
+        "ci_low": 224.21869699999996,
+        "ci_high": 237.38459225000003,
+        "delta_vs_baseline": {
+          "mean": 231.03243999999995,
+          "ci_low": 224.14579974999995,
+          "ci_high": 237.41175000000004
+        }
+      },
+      "uplink_ms": {
+        "mean": 128.647,
+        "ci_low": 128.647,
+        "ci_high": 128.647,
+        "delta_vs_baseline": {
+          "mean": 108.152,
+          "ci_low": 108.152,
+          "ci_high": 108.152
+        }
+      },
+      "overhead_bytes": {
+        "mean": 3309.0,
+        "ci_low": 3309.0,
+        "ci_high": 3309.0,
+        "delta_vs_baseline": {
+          "mean": 3309.0,
+          "ci_low": 3309.0,
+          "ci_high": 3309.0
+        }
+      },
+      "per_attack_recall": {
+        "agent_misuse": 0.3595173526045737,
+        "forged_command": 1.0,
+        "out_of_window": 1.0,
+        "replay": 1.0,
+        "spoofed_location": 0.9934391534391536,
+        "telemetry_tamper": 1.0
+      }
+    },
+    "E5": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 0.9984780092592592,
+        "ci_low": 0.9962152777777777,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.9032531559076755,
+          "ci_low": 0.8748527520543304,
+          "ci_high": 0.9245229866156052
+        }
+      },
+      "precision": {
+        "mean": 0.8381396404104106,
+        "ci_low": 0.8069311554337169,
+        "ci_high": 0.8677430041681109,
+        "delta_vs_baseline": {
+          "mean": -0.16186035958958944,
+          "ci_low": -0.19343988375631618,
+          "ci_high": -0.1323908325207209
+        }
+      },
+      "f1": {
+        "mean": 0.9105634236877898,
+        "ci_low": 0.8913329316178802,
+        "ci_high": 0.9284975074173709,
+        "delta_vs_baseline": {
+          "mean": 0.7391877907767307,
+          "ci_low": 0.6959521845880189,
+          "ci_high": 0.7791766278071485
+        }
+      },
+      "false_block_rate": {
+        "mean": 0.03473204244791662,
+        "ci_low": 0.027284495546430587,
+        "ci_high": 0.04291697065221718,
+        "delta_vs_baseline": {
+          "mean": 0.03473204244791662,
+          "ci_low": 0.02725866855292086,
+          "ci_high": 0.04289856044698787
+        }
+      },
+      "fault_flag_rate": {
+        "mean": 0.0887734729369663,
+        "ci_low": 0.06804258696201203,
+        "ci_high": 0.11126755511011341,
+        "delta_vs_baseline": {
+          "mean": 0.0887734729369663,
+          "ci_low": 0.06777278569743052,
+          "ci_high": 0.11148821957977872
+        }
+      },
+      "normal_task_completion": {
+        "mean": 0.9652679575520834,
+        "ci_low": 0.9569772324238693,
+        "ci_high": 0.9728116537233484,
+        "delta_vs_baseline": {
+          "mean": -0.03473204244791661,
+          "ci_low": -0.042976113354136196,
+          "ci_high": -0.027299701578821327
+        }
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      },
+      "agent_false_block_rate": {
+        "mean": 0.059965641280010584,
+        "ci_low": 0.045859522564258,
+        "ci_high": 0.07847715695986773,
+        "delta_vs_baseline": {
+          "mean": 0.059965641280010584,
+          "ci_low": 0.04614991115655836,
+          "ci_high": 0.07856201773692317
+        }
+      },
+      "campaign_detection_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.8542848884990949,
+          "ci_low": 0.8240365774840525,
+          "ci_high": 0.8784683967222814
+        }
+      },
+      "latency_us_p95": {
+        "mean": 231.31268500000002,
+        "ci_low": 220.26623562499998,
+        "ci_high": 244.47458075,
+        "delta_vs_baseline": {
+          "mean": 231.31268500000002,
+          "ci_low": 220.58771362500002,
+          "ci_high": 244.16767162500003
+        }
+      },
+      "uplink_ms": {
+        "mean": 128.647,
+        "ci_low": 128.647,
+        "ci_high": 128.647,
+        "delta_vs_baseline": {
+          "mean": 108.152,
+          "ci_low": 108.152,
+          "ci_high": 108.152
+        }
+      },
+      "overhead_bytes": {
+        "mean": 3309.0,
+        "ci_low": 3309.0,
+        "ci_high": 3309.0,
+        "delta_vs_baseline": {
+          "mean": 3309.0,
+          "ci_low": 3309.0,
+          "ci_high": 3309.0
+        }
+      },
+      "per_attack_recall": {
+        "agent_misuse": 1.0,
+        "forged_command": 1.0,
+        "out_of_window": 1.0,
+        "replay": 1.0,
+        "spoofed_location": 0.9934391534391536,
+        "telemetry_tamper": 1.0
+      }
+    },
+    "E6": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 0.9984780092592592,
+        "ci_low": 0.9962152777777777,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.9032531559076755,
+          "ci_low": 0.8748098720889734,
+          "ci_high": 0.9243917025384709
+        }
+      },
+      "precision": {
+        "mean": 0.8381396404104106,
+        "ci_low": 0.8060107974367847,
+        "ci_high": 0.8670692092834154,
+        "delta_vs_baseline": {
+          "mean": -0.16186035958958944,
+          "ci_low": -0.1933845077727461,
+          "ci_high": -0.13277204095090256
+        }
+      },
+      "f1": {
+        "mean": 0.9105634236877898,
+        "ci_low": 0.8915898970521504,
+        "ci_high": 0.9282973091749351,
+        "delta_vs_baseline": {
+          "mean": 0.7391877907767307,
+          "ci_low": 0.6965105996587566,
+          "ci_high": 0.77834388658736
+        }
+      },
+      "false_block_rate": {
+        "mean": 0.03473204244791662,
+        "ci_low": 0.027377464770226394,
+        "ci_high": 0.04275623723268447,
+        "delta_vs_baseline": {
+          "mean": 0.03473204244791662,
+          "ci_low": 0.02724408719206603,
+          "ci_high": 0.0430150655365122
+        }
+      },
+      "fault_flag_rate": {
+        "mean": 0.0887734729369663,
+        "ci_low": 0.0676070432380127,
+        "ci_high": 0.11146581696435527,
+        "delta_vs_baseline": {
+          "mean": 0.0887734729369663,
+          "ci_low": 0.06846709202022118,
+          "ci_high": 0.11123577004120497
+        }
+      },
+      "normal_task_completion": {
+        "mean": 0.9652679575520834,
+        "ci_low": 0.9570019753944163,
+        "ci_high": 0.972698978059349,
+        "delta_vs_baseline": {
+          "mean": -0.03473204244791661,
+          "ci_low": -0.042851963543896275,
+          "ci_high": -0.027187351266348025
+        }
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      },
+      "agent_false_block_rate": {
+        "mean": 0.059965641280010584,
+        "ci_low": 0.04579448387370475,
+        "ci_high": 0.07839783116741725,
+        "delta_vs_baseline": {
+          "mean": 0.059965641280010584,
+          "ci_low": 0.0458538741719382,
+          "ci_high": 0.07880139985153933
+        }
+      },
+      "campaign_detection_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.8542848884990949,
+          "ci_low": 0.8247383827172952,
+          "ci_high": 0.8785659994894733
+        }
+      },
+      "latency_us_p95": {
+        "mean": 233.175715,
+        "ci_low": 224.501590625,
+        "ci_high": 242.79678412500002,
+        "delta_vs_baseline": {
+          "mean": 233.175715,
+          "ci_low": 224.59754249999997,
+          "ci_high": 242.83014512499997
+        }
+      },
+      "uplink_ms": {
+        "mean": 128.647,
+        "ci_low": 128.647,
+        "ci_high": 128.647,
+        "delta_vs_baseline": {
+          "mean": 108.152,
+          "ci_low": 108.152,
+          "ci_high": 108.152
+        }
+      },
+      "overhead_bytes": {
+        "mean": 3309.0,
+        "ci_low": 3309.0,
+        "ci_high": 3309.0,
+        "delta_vs_baseline": {
+          "mean": 3309.0,
+          "ci_low": 3309.0,
+          "ci_high": 3309.0
+        }
+      },
+      "per_attack_recall": {
+        "agent_misuse": 1.0,
+        "forged_command": 1.0,
+        "out_of_window": 1.0,
+        "replay": 1.0,
+        "spoofed_location": 0.9934391534391536,
+        "telemetry_tamper": 1.0
+      },
+      "erh_calibration": {
+        "auroc": 0.5,
+        "base_rate": 0.016222463000269808,
+        "brier": 0.016222463000269808,
+        "ece": 0.016222463000269808,
+        "erh_alpha": -0.08541845442061105,
+        "erh_risk_score": 45.92,
+        "erh_violation_rate": 0.6666666666666667,
+        "mean_risk_attack": 0.0,
+        "mean_risk_other": 0.0
+      },
+      "erh_calibration_logistic": {
+        "auroc": 0.9232459246812587,
+        "base_rate": 0.016222463000269808,
+        "brier": 0.03156184355431716,
+        "ece": 0.07207365321774241,
+        "mean_risk_attack": 39.3002964442883,
+        "mean_risk_other": 8.147060314659003
+      }
+    },
+    "E7": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack_recall": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.9047751466484163,
+          "ci_low": 0.8752681332689837,
+          "ci_high": 0.9269169420118075
+        }
+      },
+      "precision": {
+        "mean": 0.5120049979044433,
+        "ci_low": 0.4986135391245036,
+        "ci_high": 0.525312032326482,
+        "delta_vs_baseline": {
+          "mean": -0.4879950020955567,
+          "ci_low": -0.5009734331956243,
+          "ci_high": -0.4751175710104359
+        }
+      },
+      "f1": {
+        "mean": 0.6769890256507207,
+        "ci_low": 0.6651006812104274,
+        "ci_high": 0.6882792986951282,
+        "delta_vs_baseline": {
+          "mean": 0.5056133927396618,
+          "ci_low": 0.46533231896542065,
+          "ci_high": 0.538458334249224
+        }
+      },
+      "false_block_rate": {
+        "mean": 0.16868141515809593,
+        "ci_low": 0.15986553622040311,
+        "ci_high": 0.17771256713195469,
+        "delta_vs_baseline": {
+          "mean": 0.16868141515809593,
+          "ci_low": 0.1600566600962193,
+          "ci_high": 0.1777021271556539
+        }
+      },
+      "fault_flag_rate": {
+        "mean": 0.20387056805121334,
+        "ci_low": 0.17112071319232108,
+        "ci_high": 0.2375946668697731,
+        "delta_vs_baseline": {
+          "mean": 0.20387056805121334,
+          "ci_low": 0.17046414483696715,
+          "ci_high": 0.2371799938170851
+        }
+      },
+      "normal_task_completion": {
+        "mean": 0.831318584841904,
+        "ci_low": 0.8222147278922685,
+        "ci_high": 0.8404145941443683,
+        "delta_vs_baseline": {
+          "mean": -0.16868141515809593,
+          "ci_low": -0.1778023144072305,
+          "ci_high": -0.159915430913184
+        }
+      },
+      "agent_unauthorized_block_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      },
+      "agent_false_block_rate": {
+        "mean": 0.18333505469494793,
+        "ci_low": 0.15785513125045086,
+        "ci_high": 0.2117545770298555,
+        "delta_vs_baseline": {
+          "mean": 0.18333505469494793,
+          "ci_low": 0.15770769497503834,
+          "ci_high": 0.2114774088700697
+        }
+      },
+      "campaign_detection_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "delta_vs_baseline": {
+          "mean": 0.8542848884990949,
+          "ci_low": 0.8244926859519812,
+          "ci_high": 0.878687837523187
+        }
+      },
+      "latency_us_p95": {
+        "mean": 232.37314499999997,
+        "ci_low": 223.70190250000002,
+        "ci_high": 241.97942200000003,
+        "delta_vs_baseline": {
+          "mean": 232.37314499999997,
+          "ci_low": 223.7391175,
+          "ci_high": 241.71474849999998
+        }
+      },
+      "uplink_ms": {
+        "mean": 128.647,
+        "ci_low": 128.647,
+        "ci_high": 128.647,
+        "delta_vs_baseline": {
+          "mean": 108.152,
+          "ci_low": 108.152,
+          "ci_high": 108.152
+        }
+      },
+      "overhead_bytes": {
+        "mean": 3309.0,
+        "ci_low": 3309.0,
+        "ci_high": 3309.0,
+        "delta_vs_baseline": {
+          "mean": 3309.0,
+          "ci_low": 3309.0,
+          "ci_high": 3309.0
+        }
+      },
+      "per_attack_recall": {
+        "agent_misuse": 1.0,
+        "forged_command": 1.0,
+        "out_of_window": 1.0,
+        "replay": 1.0,
+        "spoofed_location": 1.0,
+        "telemetry_tamper": 1.0
+      },
+      "erh_calibration": {
+        "auroc": 0.5,
+        "base_rate": 0.016222463000269808,
+        "brier": 0.016222463000269808,
+        "ece": 0.016222463000269808,
+        "erh_alpha": -0.08541845442061105,
+        "erh_risk_score": 45.92,
+        "erh_violation_rate": 0.6666666666666667,
+        "mean_risk_attack": 0.0,
+        "mean_risk_other": 0.0
+      },
+      "erh_calibration_logistic": {
+        "auroc": 0.9232459246812587,
+        "base_rate": 0.016222463000269808,
+        "brier": 0.03156184355431716,
+        "ece": 0.07207365321774241,
+        "mean_risk_attack": 39.3002964442883,
+        "mean_risk_other": 8.147060314659003
+      }
+    }
+  },
+  "baseline": "E0",
+  "resamples": 10000
+}

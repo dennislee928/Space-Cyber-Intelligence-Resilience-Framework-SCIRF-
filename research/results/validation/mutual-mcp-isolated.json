@@ -1,0 +1,87 @@
+{
+  "suite": {
+    "attack_types": [
+      "agent_misuse",
+      "forged_command",
+      "out_of_window",
+      "replay",
+      "spoofed_location",
+      "telemetry_tamper"
+    ],
+    "per_type": 10,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "coverage": 1.0,
+  "reproducibility_rate": 1.0,
+  "per_seed": {
+    "0": {
+      "cases": 60,
+      "types_covered": [
+        "agent_misuse",
+        "forged_command",
+        "out_of_window",
+        "replay",
+        "spoofed_location",
+        "telemetry_tamper"
+      ],
+      "reproducible": 1.0,
+      "detected": 1.0
+    },
+    "1": {
+      "cases": 59,
+      "types_covered": [
+        "agent_misuse",
+        "forged_command",
+        "out_of_window",
+        "replay",
+        "spoofed_location",
+        "telemetry_tamper"
+      ],
+      "reproducible": 1.0,
+      "detected": 1.0
+    },
+    "2": {
+      "cases": 58,
+      "types_covered": [
+        "agent_misuse",
+        "forged_command",
+        "out_of_window",
+        "replay",
+        "spoofed_location",
+        "telemetry_tamper"
+      ],
+      "reproducible": 1.0,
+      "detected": 1.0
+    }
+  },
+  "mutual_mcp": {
+    "registered": true,
+    "health": 200,
+    "scan_response": {
+      "message": "\u5efa\u7acb\u6383\u63cf\u4efb\u52d9"
+    },
+    "metrics_summary": {
+      "events_total": 0,
+      "scans_total": 0,
+      "threats_blocked": 0
+    },
+    "note": "upstream endpoints at the pinned commit return stub acknowledgements"
+  },
+  "pipeline": {
+    "experiment": "E5",
+    "agent_guard_backend": "builtin",
+    "erh_backend": "engine",
+    "backend_overrides": {
+      "agent_guard_backend": {
+        "from": "afg",
+        "to": "builtin",
+        "env": "SCIRF_AGENT_GUARD_BACKEND"
+      }
+    }
+  },
+  "ok": true
+}
