@@ -1,0 +1,50 @@
+[project]
+name = "scirf"
+version = "0.1.0"
+description = "Space Cyber Intelligence & Resilience Framework: integration hub, GeoAI engine and experiment orchestrator"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "scikit-learn>=1.5",
+  "pyyaml>=6.0",
+  "jsonschema>=4.23",
+  "skyfield>=1.49",
+  "sgp4>=2.23",
+  "pyproj>=3.6",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+# ERH engine (M4) pinned to the commit erh-guardian-agent is built against.
+erh = ["erh @ git+https://github.com/dennislee928/Ethic-Latex@525a6823714ad5844497f3525b9c0810adecffed"]
+datasets = ["pandas>=2.2", "pyarrow>=17"]
+
+[project.scripts]
+scirf = "scirf.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scirf"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

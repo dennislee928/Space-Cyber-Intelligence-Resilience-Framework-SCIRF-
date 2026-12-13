@@ -1,0 +1,152 @@
+# SCIRF module registry — what each external module does and how SCIRF talks to it.
+# Polyrepo + Integration Hub + Plugin: modules keep their own repos and release
+# cycles; `scirf lock` pins the exact commit used by an experiment into
+# module-lock.yaml. P0–P2 is integration priority, not technical value.
+#
+# role:      runtime    — participates in the per-command decision pipeline
+#            validation — controlled evaluation harness, constant across experiments
+#            ci         — CI/CD security gate, constant across experiments
+#            data       — supplies data/parameters to experiments
+# interface: http | cli | action | mcp | container | python | file
+
+schema: scirf.module-registry/v1
+
+planes:
+  "01": Space & Mission Plane
+  "02": Geospatial Intelligence Plane
+  "03": Cryptographic Trust Plane
+  "04": AI Security & Governance Plane
+  "05": Threat Intelligence & Validation Plane
+  "06": Secure Software Supply Chain Plane
+
+modules:
+  - id: C1
+    name: actinspace.org
+    repo: dennislee928/actinspace.org
+    ref: main
+    plane: "01"
+    priority: P0
+    role: runtime
+    interface: http
+    experiment_flag: null          # core platform, always present
+    adapter: scirf.adapters.space_soc
+    endpoints:
+      ttc_gateway: {method: POST, path: /command, env: TTC_GATEWAY_URL}
+      space_soc_events: {method: POST, path: /api/v1/events, env: SPACE_SOC_URL}
+      space_soc_events_list: {method: GET, path: /api/v1/events, env: SPACE_SOC_URL}
+      satellite_sim_command: {method: POST, path: /command, env: SATELLITE_SIM_URL}
+    compose: infra/docker-compose.yaml
+
+  - id: C2
+    name: geo-context-live
+    repo: dennislee928/geo-context-live
+    ref: main
+    plane: "02"
+    priority: P0
+    role: data
+    interface: file
+    experiment_flag: geoai
+    adapter: scirf.adapters.geo_context
+    artifacts:
+      geolocation_error: research/output/geolocation_error.live.json
+      geofence_classification: research/data/live/geofence_classification.json
+
+  - id: M1
+    name: PQC Tutorials
+    repo: quantumworld-dpdns-io/pqc_sec_inspection_course
+    ref: main
+    plane: "03"
+    priority: P0
+    role: runtime
+    interface: http
+    experiment_flag: pqc
+    adapter: scirf.adapters.pqc
+    notes: >-
+      Theory/teaching base only. The deployable engine is the new SCIRF
+      Crypto-Agility Adapter in crypto/ (scirf-crypto), FIPS 203/204 via Go stdlib.
+    endpoints:
+      sign: {method: POST, path: /v1/sign, env: SCIRF_CRYPTO_URL}
+      verify: {method: POST, path: /v1/verify, env: SCIRF_CRYPTO_URL}
+
+  - id: M2
+    name: AgentForge-Guard
+    repo: dennislee928/AgentForge-Guard
+    ref: main
+    plane: "04"
+    priority: P1
+    role: runtime
+    interface: cli
+    experiment_flag: agent_guard
+    adapter: scirf.adapters.agentforge
+    tool: {command: afg, version: 1.0.0-rc.6, install: "npm install -g agentforge-guard@1.0.0-rc.6"}
+    policy: integration/adapters/agentforge/agentforge.yaml
+
+  - id: M3
+    name: Mutual-MCP
+    repo: dennislee928/Mutual-MCP-Penetrating-Platform
+    ref: main
+    plane: "05"
+    priority: P1
+    role: validation
+    interface: mcp
+    experiment_flag: null          # constant validation harness, never a runtime variable
+    adapter: scirf.adapters.mutual_mcp
+
+  - id: M4
+    name: ERH Guardian Agent
+    repo: dennislee928/erh-guardian-agent
+    ref: main
+    plane: "04"
+    priority: P2
+    role: runtime
+    interface: python
+    experiment_flag: erh
+    adapter: scirf.adapters.erh
+    engine: {package: erh, repo: dennislee928/Ethic-Latex, ref: 525a6823714ad5844497f3525b9c0810adecffed}
+
+  - id: M5
+    name: CF WAF Quantum Analysis
+    repo: dennislee928/CF_WAF_EVENT_QUANTUM_ANALYSIS
+    ref: main
+    plane: "05"
+    priority: P2
+    role: runtime
+    interface: file
+    experiment_flag: cf_waf
+    adapter: scirf.adapters.cf_waf
+    notes: Recorded Cloudflare security-event exports only; no live CF API, no IBM Quantum job submission.
+
+  - id: M6
+    name: offensive-security-lab
+    repo: BabyGrootCICD/offensive-security-lab
+    ref: main
+    plane: "05"
+    priority: P2
+    role: ci
+    interface: action
+    experiment_flag: static_validation
+    adapter: scirf.adapters.supply_chain
+
+  - id: M7
+    name: Vuln Sentinel
+    repo: dennislee928/vuln-sentinel
+    ref: main
+    plane: "06"
+    priority: P1
+    role: ci
+    interface: action
+    experiment_flag: supply_chain
+    adapter: scirf.adapters.supply_chain
+    reports_repo: dennislee928/vuln-ops
+
+  - id: M8
+    name: ConfigGuard
+    repo: dennislee928/ConfigGuard
+    ref: main
+    plane: "06"
+    priority: P1
+    role: ci
+    interface: action
+    experiment_flag: supply_chain
+    adapter: scirf.adapters.supply_chain
+    action: dennislee928/configguard-action@v1
